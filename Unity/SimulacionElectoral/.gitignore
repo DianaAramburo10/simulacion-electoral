@@ -10,3 +10,4 @@
 *.pidb
 *.userprefs
 .vscode/
+/[Aa]ssets/_Recovery/

@@ -22,6 +22,7 @@ PACIENCIA_ESCALA = 50
 K_PELEA = 0.03
 K_REVOLTOSO = 0.04
 UMBRAL_FILA_LARGA = 40
+LIMITE_ESPERA_MAMPARA = 6
 PARTIDOS = {'PTA': 'Partido del Taco', 'MT': 'Movimiento Tapatío', 'AJV': 'Alianza Jalisco Verde', 'FN': 'Frente Nopal'}
 COALICION = ('PTA', 'FN')
 ELECCIONES = ['Presidencia', 'Senaduría', 'Diputación federal', 'Gubernatura', 'Diputación local', 'Ayuntamiento']
@@ -141,6 +142,7 @@ class Votante(mesa.Agent):
                     self.model.abandonar_por_estres(self, t)
         elif evento == 'LlegaMampara':
             self.estado = 'Esperando mampara'
+            self.model.enviar_a_unity(t, 'Espera mampara', f'Votante {self.id} espera mampara.', self, importante=False)
             self.model.fila_mampara.append(self)
             self.model.mampara(t)
         elif evento == 'Mampara':
@@ -557,6 +559,11 @@ class ModeloElectoral(mesa.Model):
                 continue
             if not self.personal_mesa[i].presente:
                 continue
+            # El presidente no entrega boletas si ya hay gente esperando mampara:
+            # los demás se quedan en la fila de afuera hasta que haya espacio.
+            ocupados = NUM_VERIFICADORES - sum(self.verificadores)
+            if len(self.fila_mampara) + ocupados >= LIMITE_ESPERA_MAMPARA:
+                break
             votante = self.fila_verificacion.popleft()
             self.verificadores[i] = False
             votante.estado = 'Verificando'
@@ -1042,6 +1049,7 @@ class ModeloElectoral(mesa.Model):
         self.mamparas[recurso] = True
         votante.boletas = votante.marcar_boletas()
         votante.estado = 'Caminando a urna'
+        self.enviar_a_unity(t, 'Urna', f'Votante {votante.id} camina a la urna.', votante, importante=False, recurso=recurso)
         duracion = self.triangular(15, 30, 60) / 60
         self.nuevo_evento(t + self.traslado(votante, t) + duracion, 'Urna', votante)
         self.mampara(t)

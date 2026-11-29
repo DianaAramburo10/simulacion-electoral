@@ -27,7 +27,7 @@ public class CamaraVotante : MonoBehaviour
 
     void LateUpdate()
     {
-        if (objetivo == null)
+        if (objetivo == null || !objetivo.gameObject.activeInHierarchy)
         {
             transform.SetPositionAndRotation(posGeneral, rotGeneral);
             return;
@@ -38,10 +38,12 @@ public class CamaraVotante : MonoBehaviour
     }
 
     void Siguiente()
+{
+    var votantes = VotanteSpawner.Instancia.transform;
+    for (int i = 0; i < votantes.childCount; i++)
     {
-        var votantes = VotanteSpawner.Instancia.transform;
-        if (votantes.childCount == 0) return;
         indice = (indice + 1) % votantes.childCount;
-        objetivo = votantes.GetChild(indice);
+        if (votantes.GetChild(indice).gameObject.activeSelf) { objetivo = votantes.GetChild(indice); return; }
     }
+}
 }
