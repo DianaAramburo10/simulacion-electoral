@@ -9,9 +9,9 @@ bolita de color sobre la cabeza; el suéter se pone rojo solo si se va sin votar
 ## Archivos
 | Archivo | Qué es |
 |---|---|
-| `Assets/Scripts/Persona5/ReproductorEventos.cs` | Lee los eventos en el tiempo del reloj y da las órdenes. Va en el objeto `Reproductor`. |
-| `Assets/Scripts/Persona5/AgenteVotante.cs` | Movimiento, fila y bolita de estado. Se agrega solo a cada votante. |
-| `Assets/Scripts/Persona5/EstadoVotante.cs` | Estados y colores de la leyenda. |
+| `Assets/Scripts/votantes_comportamiento/ReproductorEventos.cs` | Lee los eventos en el tiempo del reloj y da las órdenes. Va en el objeto `Reproductor`. |
+| `Assets/Scripts/votantes_comportamiento/AgenteVotante.cs` | Movimiento, fila y bolita de estado. Se agrega solo a cada votante. |
+| `Assets/Scripts/votantes_comportamiento/EstadoVotante.cs` | Estados y colores de la leyenda. |
 | `Assets/Datos/eventos_unity_demo_seed3.json` | Eventos del modo demo, semilla 3, con "Espera mampara" y "Urna". |
 
 ## Cambio en `modelo_electoral.py`

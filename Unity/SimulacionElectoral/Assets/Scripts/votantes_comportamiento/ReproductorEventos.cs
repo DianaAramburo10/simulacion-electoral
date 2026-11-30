@@ -40,6 +40,7 @@ public class ReproductorEventos : MonoBehaviour
     static readonly float[] Velocidades = { 0.25f, 0.5f, 1f, 2f, 5f };
 
     readonly List<AgenteVotante> fila = new List<AgenteVotante>();
+    readonly List<AgenteVotante> filaMampara = new List<AgenteVotante>();
     readonly Dictionary<int, AgenteVotante> agentes = new Dictionary<int, AgenteVotante>();
     readonly AgenteVotante[] enVerificador = new AgenteVotante[3];
     readonly List<Transform> muebles = new List<Transform>();
@@ -198,6 +199,8 @@ public class ReproductorEventos : MonoBehaviour
         if (a == null) return;
 
         var p = Puntos;
+        // cualquier otro evento del votante lo saca de la fila de mampara
+        if (e.tipo != "Espera mampara" && filaMampara.Remove(a)) ReacomodarFilaMampara();
         switch (e.tipo)
         {
             case "Formarse":
@@ -225,11 +228,9 @@ public class ReproductorEventos : MonoBehaviour
             }
 
             case "Espera mampara":
-            {
-                Vector3 destino = PuntoEsperaMampara(a);
-                a.Encolar(() => a.IrA(destino, EstadoVotante.EsperandoMampara));
+                filaMampara.Add(a);
+                a.Encolar(() => a.IrA(LugarMampara(a), EstadoVotante.EsperandoMampara, MiraMampara()));
                 break;
-            }
 
             case "Mampara":
             {
@@ -393,6 +394,19 @@ public class ReproductorEventos : MonoBehaviour
         int id = a.GetComponent<Votante>().id;
         float angulo = id * 137.5f * Mathf.Deg2Rad;
         return PuntoCalle() + new Vector3(Mathf.Cos(angulo), 0f, Mathf.Sin(angulo)) * (1f + id % 3);
+    }
+
+    // fila recta hacia +X desde Espera_Mampara; el primero queda del lado de las mamparas
+    Vector3 LugarMampara(AgenteVotante a) =>
+        Puntos.esperaMampara.position + Vector3.right * 0.7f * Mathf.Max(0, filaMampara.IndexOf(a));
+
+    Vector3 MiraMampara() => Puntos.esperaMampara.position + Vector3.left * 2f;
+
+    void ReacomodarFilaMampara()
+    {
+        foreach (var v in filaMampara)
+            if (v.Estado == EstadoVotante.EsperandoMampara)
+                v.IrA(LugarMampara(v), EstadoVotante.EsperandoMampara, MiraMampara());
     }
 
     Vector3 PuntoEsperaMampara(AgenteVotante a)
