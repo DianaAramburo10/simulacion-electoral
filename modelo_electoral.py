@@ -18,11 +18,12 @@ P_CREDENCIAL = 0.025
 P_FUNCIONARIO_FALTA = 0.1
 P_ATAQUE = 0.05
 P_TORNADO = 0.01
-PACIENCIA_ESCALA = 50
+PACIENCIA_ESCALA = 80
+ESTRES_POR_MINUTO = 0.3
 K_PELEA = 0.03
 K_REVOLTOSO = 0.04
 UMBRAL_FILA_LARGA = 40
-LIMITE_ESPERA_MAMPARA = 6
+LIMITE_ESPERA_MAMPARA = 4
 PARTIDOS = {'PTA': 'Partido del Taco', 'MT': 'Movimiento Tapatío', 'AJV': 'Alianza Jalisco Verde', 'FN': 'Frente Nopal'}
 COALICION = ('PTA', 'FN')
 ELECCIONES = ['Presidencia', 'Senaduría', 'Diputación federal', 'Gubernatura', 'Diputación local', 'Ayuntamiento']
@@ -97,7 +98,7 @@ class Votante(mesa.Agent):
         return self.prioritario and self.personas_en_fila > 0 and (self.model.random.random() < 0.9)
 
     def actualizar_estres(self):
-        self.estres += 0.5
+        self.estres += ESTRES_POR_MINUTO
         if self.mojandose:
             incremento = {'ligera': 1, 'moderada': 2, 'fuerte': 3}
             self.estres += incremento[self.model.casilla.intensidad]
@@ -172,6 +173,11 @@ class Funcionario(mesa.Agent):
         self.model.fin_verificacion(votante, recurso, t)
 
 class Presidente(Funcionario):
+
+    def decidir_entregar_boletas(self):
+        # percibe cuántos están verificando o esperando mampara; si ya no hay lugar, la fila espera afuera
+        ocupados = NUM_VERIFICADORES - sum(self.model.verificadores)
+        return len(self.model.fila_mampara) + ocupados < LIMITE_ESPERA_MAMPARA
 
     def decidir_mover_fila(self):
         return not self.model.casilla.techo and self.model.random.random() < 0.7
@@ -256,7 +262,7 @@ class Casilla:
 class ModeloElectoral(mesa.Model):
 
     def __init__(self, modo='demo', seed=3, n_demo=80,
-             lista_nominal=690, intervalo_llegadas=1.5,
+             lista_nominal=690, intervalo_llegadas=2.5,
              num_mamparas=NUM_MAMPARAS,
              eventos_externos=True):
 
@@ -559,10 +565,7 @@ class ModeloElectoral(mesa.Model):
                 continue
             if not self.personal_mesa[i].presente:
                 continue
-            # El presidente no entrega boletas si ya hay gente esperando mampara:
-            # los demás se quedan en la fila de afuera hasta que haya espacio.
-            ocupados = NUM_VERIFICADORES - sum(self.verificadores)
-            if len(self.fila_mampara) + ocupados >= LIMITE_ESPERA_MAMPARA:
+            if not self.presidente.decidir_entregar_boletas():
                 break
             votante = self.fila_verificacion.popleft()
             self.verificadores[i] = False
