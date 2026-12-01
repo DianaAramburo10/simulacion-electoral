@@ -177,6 +177,7 @@ MonoBehaviour:
   materialIndicador: {fileID: 2100000, guid: 01a177001cb7a48d1ae5af60e035fea0, type: 2}
   mostrarLeyenda: 1
   aparecerEnLaCalle: 0
+  colorCAE: {r: 0.12, g: 0.12, b: 0.14, a: 1}
 --- !u!1 &203844586
 GameObject:
   m_ObjectHideFlags: 0
@@ -981,7 +982,7 @@ MonoBehaviour:
   m_TileSize: 256
   m_OverrideVoxelSize: 0
   m_VoxelSize: 0.083333336
-  m_MinRegionArea: 2
+  m_MinRegionArea: 5
   m_NavMeshData: {fileID: 23800000, guid: 17db24f969e97452189019e31589f22e, type: 2}
   m_BuildHeightMesh: 0
 --- !u!4 &554697281
