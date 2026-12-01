@@ -5,6 +5,7 @@ using UnityEngine.InputSystem;
 public class CamaraVotante : MonoBehaviour
 {
     public float atras = 3.5f, arriba = 2.5f, suavidad = 5f;
+    public float temblor; // lo sube EfectoTornado
 
     Vector3 posGeneral;
     Quaternion rotGeneral;
@@ -27,13 +28,16 @@ public class CamaraVotante : MonoBehaviour
 
     void LateUpdate()
     {
+        // ruido Perlin: se mueve suave, no salta cada frame
+        float n = Time.time * 8f;
+        var sacudida = new Vector3(Mathf.PerlinNoise(n, 0f) - 0.5f, Mathf.PerlinNoise(0f, n) - 0.5f, 0f) * 2f * temblor;
         if (objetivo == null || !objetivo.gameObject.activeInHierarchy)
         {
-            transform.SetPositionAndRotation(posGeneral, rotGeneral);
+            transform.SetPositionAndRotation(posGeneral + sacudida, rotGeneral);
             return;
         }
         var deseada = objetivo.position - objetivo.forward * atras + Vector3.up * arriba;
-        transform.position = Vector3.Lerp(transform.position, deseada, suavidad * Time.deltaTime);
+        transform.position = Vector3.Lerp(transform.position, deseada, suavidad * Time.deltaTime) + sacudida;
         transform.LookAt(objetivo.position + Vector3.up * 1.2f);
     }
 
