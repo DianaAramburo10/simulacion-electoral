@@ -30,6 +30,8 @@ public class ReproductorEventos : MonoBehaviour
     public bool mostrarLeyenda = true;
     [Tooltip("Si está activo, los votantes aparecen en la calle (Cruce_Calle) y caminan a la fila.")]
     public bool aparecerEnLaCalle = false;
+    [Tooltip("Color del suéter del CAE, que llega por el acta al terminar el escrutinio.")]
+    public Color colorCAE = new Color(0.12f, 0.12f, 0.14f);
 
     public PuntosCasilla Puntos => PuntosCasilla.Instancia;
     public float FactorVelocidad => Mathf.Clamp(reloj.minutosPorSegundo / minutosPorSegundoReferencia, 1f, 8f);
@@ -44,6 +46,10 @@ public class ReproductorEventos : MonoBehaviour
     readonly Dictionary<int, AgenteVotante> agentes = new Dictionary<int, AgenteVotante>();
     readonly AgenteVotante[] enVerificador = new AgenteVotante[3];
     readonly List<Transform> muebles = new List<Transform>();
+    readonly List<EventoSim> mensajesPendientes = new List<EventoSim>();
+    readonly Transform[] funcionariosEscena = new Transform[3];
+    PresidenteMesa presidente;
+    AgenteCAE cae;
 
     RelojSimulacion reloj;
     List<EventoSim> eventos;
@@ -67,7 +73,43 @@ public class ReproductorEventos : MonoBehaviour
             foreach (Transform t in mobiliario.transform) muebles.Add(t);
 
         jsonConEventosNuevos = eventos.Exists(e => e.tipo == "Espera mampara");
+        if (GlobosDialogo.Instancia == null) gameObject.AddComponent<GlobosDialogo>();
+        PrepararFuncionarios();
         VerificarEscena();
+        if (!eventos.Exists(e => e.tipo == "Mensaje"))
+            Debug.LogWarning("[Persona 5] El JSON no trae eventos 'Mensaje': no habrá globos de diálogo. " +
+                             "Pídele a la Persona 1 el JSON con mensaje_unity.");
+    }
+
+    void PrepararFuncionarios()
+    {
+        string[] nombres = { "Presidente", "Primer_Secretario", "Segundo_Secretario" };
+        var grupo = GameObject.Find("Funcionarios");
+        for (int i = 0; i < 3; i++)
+        {
+            var go = GameObject.Find(nombres[i]);
+            if (go != null)
+            {
+                funcionariosEscena[i] = go.transform;
+                continue;
+            }
+            if (grupo == null || Puntos.funcionarios[i] == null) continue;
+            float mejor = float.MaxValue;
+            foreach (Transform f in grupo.transform)
+            {
+                float d = (f.position - Puntos.funcionarios[i].position).sqrMagnitude;
+                if (d < mejor) { mejor = d; funcionariosEscena[i] = f; }
+            }
+        }
+
+        if (funcionariosEscena[0] == null)
+        {
+            Debug.LogWarning("[Persona 5] No encontré al Presidente en la escena: no caminará en las peleas.");
+            return;
+        }
+        presidente = funcionariosEscena[0].GetComponent<PresidenteMesa>();
+        if (presidente == null) presidente = funcionariosEscena[0].gameObject.AddComponent<PresidenteMesa>();
+        presidente.Preparar(this);
     }
 
     void VerificarEscena()
@@ -152,7 +194,13 @@ public class ReproductorEventos : MonoBehaviour
         LeerTeclado();
 
         while (siguiente < eventos.Count && eventos[siguiente].t_min <= reloj.t)
-            Aplicar(eventos[siguiente++]);
+        {
+            var e = eventos[siguiente++];
+            if (e.tipo == "Mensaje") mensajesPendientes.Add(e);
+            else Aplicar(e);
+        }
+        foreach (var m in mensajesPendientes) MostrarMensaje(m);
+        mensajesPendientes.Clear();
 
         if (saltarTiemposMuertos) SaltarSiNoHayNadie();
     }
@@ -176,6 +224,8 @@ public class ReproductorEventos : MonoBehaviour
     void SaltarSiNoHayNadie()
     {
         if (siguiente >= eventos.Count || Time.time < siguienteSaltoPermitido) return;
+        if (presidente != null && presidente.Ocupado) return;
+        if (cae != null && cae.Caminando) return;
         foreach (var a in agentes.Values)
             if (a.gameObject.activeSelf) return;
 
@@ -189,6 +239,7 @@ public class ReproductorEventos : MonoBehaviour
 
     void Aplicar(EventoSim e)
     {
+        if (e.tipo == "Mensaje") return;
         if (e.votante == 0)
         {
             AplicarGeneral(e);
@@ -199,7 +250,6 @@ public class ReproductorEventos : MonoBehaviour
         if (a == null) return;
 
         var p = Puntos;
-        // cualquier otro evento del votante lo saca de la fila de mampara
         if (e.tipo != "Espera mampara" && filaMampara.Remove(a)) ReacomodarFilaMampara();
         switch (e.tipo)
         {
@@ -317,11 +367,121 @@ public class ReproductorEventos : MonoBehaviour
         {
             var m = Regex.Match(e.texto ?? "", @"Votantes (\d+) y (\d+)");
             if (m.Success)
+            {
+                Vector3 suma = Vector3.zero;
+                int n = 0;
                 for (int g = 1; g <= 2; g++)
                     if (agentes.TryGetValue(int.Parse(m.Groups[g].Value), out var a) && a.gameObject.activeSelf)
+                    {
                         a.Pelear();
+                        suma += a.transform.position;
+                        n++;
+                    }
+                if (n > 0 && presidente != null) presidente.Intervenir(suma / n);
+            }
         }
+        else if (e.tipo == "Fin escrutinio") LlegaCAE();
+        else if (e.tipo == "PREP") CAESeVa();
         EventoGeneral?.Invoke(e);
+    }
+
+    void LlegaCAE()
+    {
+        if (cae != null || Puntos.salida == null) return;
+        cae = AgenteCAE.Crear(this, VotanteSpawner.Instancia.prefabHombre, colorCAE, PuntoCalle());
+        Vector3 mirar = funcionariosEscena[0] != null ? funcionariosEscena[0].position : Puntos.urnas.position;
+        var c = cae;
+        c.IrA(Puntos.salida.position, () => c.Mirar(mirar));
+    }
+
+    void CAESeVa()
+    {
+        if (cae == null) return;
+        var c = cae;
+        cae = null;
+        c.Decir("CAE: Acta enviada al PREP", ColorMensaje("agree"));
+        StartCoroutine(Despues(2f, () => c.IrA(PuntoCalle(), () => Destroy(c.gameObject))));
+    }
+
+    System.Collections.IEnumerator Despues(float segundos, System.Action accion)
+    {
+        yield return new WaitForSeconds(segundos);
+        accion();
+    }
+
+    void MostrarMensaje(EventoSim e)
+    {
+        string emisor = e.emisor ?? "";
+        Transform objetivo = null;
+        Vector3 posicion = Vector3.zero;
+        string texto = Frase(e.performativa, e.contenido);
+
+        if (emisor.StartsWith("Votante"))
+        {
+            if (!agentes.TryGetValue(e.votante, out var a) || !a.gameObject.activeSelf) return;
+            objetivo = a.transform;
+        }
+        else if (emisor == "Presidente") objetivo = funcionariosEscena[0];
+        else if (emisor == "Primer secretario") objetivo = funcionariosEscena[1];
+        else if (emisor == "Segundo secretario") objetivo = funcionariosEscena[2];
+        else if (emisor.StartsWith("Representante") && Puntos.funcionarios[1] != null)
+        {
+            posicion = Puntos.funcionarios[1].position + Vector3.forward * 0.9f;
+            texto = $"{emisor}: {texto}";
+        }
+        else if (emisor == "CAE")
+        {
+            texto = $"CAE: {texto}";
+            if (cae != null)
+            {
+                cae.Decir(texto, ColorMensaje(e.performativa));
+                return;
+            }
+            if (Puntos.salida != null) posicion = Puntos.salida.position;
+        }
+
+        if (objetivo == null && posicion == Vector3.zero) return;
+        GlobosDialogo.Mostrar(objetivo, posicion, 2.1f, texto, ColorMensaje(e.performativa));
+    }
+
+    static string Frase(string performativa, string contenido)
+    {
+        if (performativa == "inform" &&
+            (contenido == "vigente" || contenido == "ya votó" || contenido == "vencida" ||
+             contenido == "no_aparece" || contenido == "casilla_equivocada"))
+            return "Aquí está mi credencial";
+        switch (contenido)
+        {
+            case "muestre su credencial": return "Muestre su credencial, por favor";
+            case "pase a la mampara": return "Todo bien, pase a la mampara";
+            case "pido pasar primero": return "¿Puedo pasar primero?";
+            case "pase primero": return "Sí, pase primero";
+            case "pido recuento": return "Pido que se recuente ese voto";
+            case "se recuenta el voto": return "De acuerdo, se recuenta";
+            case "acta lista": return "El acta está lista";
+            case "llevo el acta al PREP": return "Llevo el acta al PREP";
+            case "muévanse bajo techo": return "Muévanse bajo el techo";
+            case "me muevo": return "Sí, ya me muevo";
+            case "retírese de la fila": return "Retírese de la fila, por favor";
+            case "me retiro": return "Está bien, me voy";
+            case "ya_voto": return "Usted ya votó, no puede votar otra vez";
+            case "vencida": return "Su credencial está vencida";
+            case "no_aparece": return "No aparece en la lista nominal";
+            case "casilla_equivocada": return "Le toca otra casilla";
+        }
+        if (string.IsNullOrEmpty(contenido)) return "";
+        return char.ToUpper(contenido[0]) + contenido.Substring(1);
+    }
+
+    static Color ColorMensaje(string performativa)
+    {
+        switch (performativa)
+        {
+            case "request": return new Color(0.2f, 0.45f, 0.9f);
+            case "agree": return new Color(0.15f, 0.6f, 0.3f);
+            case "refuse": return new Color(0.85f, 0.2f, 0.2f);
+            default: return new Color(0.35f, 0.35f, 0.4f);
+        }
     }
 
     AgenteVotante Agente(EventoSim e)
@@ -396,7 +556,6 @@ public class ReproductorEventos : MonoBehaviour
         return PuntoCalle() + new Vector3(Mathf.Cos(angulo), 0f, Mathf.Sin(angulo)) * (1f + id % 3);
     }
 
-    // fila recta hacia +X desde Espera_Mampara; el primero queda del lado de las mamparas
     Vector3 LugarMampara(AgenteVotante a) =>
         Puntos.esperaMampara.position + Vector3.right * 0.7f * Mathf.Max(0, filaMampara.IndexOf(a));
 
