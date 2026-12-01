@@ -234,4 +234,391 @@ for evento in eventos_importantes:
         f"(hora decimal: {evento['hora']:.2f})"
     )
 
-print("\nTodas las gráficas se generaron correctamente.")
+
+
+# 8. RESULTADOS ELECTORALES
+
+ARCHIVO_RESULTADOS = CARPETA / "resultados_elecciones.csv"
+
+colores_partidos = {
+    "Partido del Taco": "#D97706",
+    "Movimiento Tapatío": "#2563EB",
+    "Alianza Jalisco Verde": "#16A34A",
+    "Frente Nopal": "#9333EA",
+    "Coalición doble marca PTA+FN": "#DB2777",
+    "Votos nulos": "#9CA3AF",
+    "No registrados": "#64748B"
+}
+
+if ARCHIVO_RESULTADOS.exists():
+
+    resultados = pd.read_csv(ARCHIVO_RESULTADOS)
+
+    elecciones = resultados["Eleccion"].unique()
+
+    fig, ejes = plt.subplots(3, 2, figsize=(16, 15))
+    ejes = ejes.flatten()
+
+    ganadores = []
+
+    for i, eleccion in enumerate(elecciones):
+
+        resultado = resultados[
+            resultados["Eleccion"] == eleccion
+        ]
+
+        votos = resultado.groupby("Partido")["Votos"].sum()
+
+        # Agrupar los votos correspondientes a la coalición
+        candidaturas = {
+            "Coalición PTA + FN": (
+                votos.get("Partido del Taco", 0)
+                + votos.get("Frente Nopal", 0)
+                + votos.get("Coalición doble marca PTA+FN", 0)
+            ),
+            "Movimiento Tapatío": votos.get(
+                "Movimiento Tapatío", 0
+            ),
+            "Alianza Jalisco Verde": votos.get(
+                "Alianza Jalisco Verde", 0
+            )
+        }
+
+        maximo = max(candidaturas.values())
+
+        if maximo == 0:
+            ganador = "Sin votos válidos"
+        else:
+            ganador = " / ".join(
+                nombre for nombre, cantidad
+                in candidaturas.items()
+                if cantidad == maximo
+            )
+
+        ganadores.append({
+            "Eleccion": eleccion,
+            "Ganador": ganador,
+            "Votos": maximo
+        })
+
+        ax = ejes[i]
+
+        barras = ax.barh(
+            resultado["Partido"],
+            resultado["Votos"],
+            color=[
+                colores_partidos.get(p, "gray")
+                for p in resultado["Partido"]
+            ]
+        )
+
+        ax.bar_label(barras, padding=3)
+        ax.invert_yaxis()
+
+        ax.set_title(
+            f"{eleccion}\nGanador por votos: {ganador}",
+            fontsize=11,
+            fontweight="bold"
+        )
+
+        ax.set_xlabel("Número de votos")
+        ax.set_xlim(0, max(1, resultado["Votos"].max() * 1.25))
+        ax.grid(axis="x", alpha=0.2)
+
+    for j in range(len(elecciones), len(ejes)):
+        ejes[j].set_visible(False)
+
+    fig.suptitle(
+        "Resultados de las seis elecciones",
+        fontsize=18,
+        fontweight="bold"
+    )
+
+    guardar_grafica("05_resultados_elecciones.png")
+
+    # 9. GANADORES POR ELECCIÓN
+
+    df_ganadores = pd.DataFrame(ganadores)
+
+    plt.figure(figsize=(12, 7))
+
+    barras = plt.barh(
+        df_ganadores["Eleccion"],
+        df_ganadores["Votos"],
+        color="slateblue"
+    )
+
+    for barra, (_, fila) in zip(
+        barras, df_ganadores.iterrows()
+    ):
+        plt.text(
+            barra.get_width() + 0.5,
+            barra.get_y() + barra.get_height() / 2,
+            f"{fila['Ganador']} ({fila['Votos']})",
+            va="center",
+            fontsize=10
+        )
+
+    plt.title(
+        "Ganadores por elección",
+        fontsize=14,
+        fontweight="bold"
+    )
+
+    plt.xlabel("Votos de la candidatura ganadora")
+    plt.xlim(0, max(1, df_ganadores["Votos"].max() * 1.8))
+    plt.gca().invert_yaxis()
+    plt.grid(axis="x", alpha=0.2)
+
+    guardar_grafica("06_ganadores_elecciones.png")
+
+    print("\nGANADORES POR ELECCIÓN")
+    print(df_ganadores.to_string(index=False))
+
+else:
+    print("No se encontró resultados_elecciones.csv")
+
+
+# 10. ANÁLISIS DEMOGRÁFICO
+
+ARCHIVO_DEMOGRAFIA = CARPETA / "demografia_votantes.csv"
+
+if ARCHIVO_DEMOGRAFIA.exists():
+
+    demografia = pd.read_csv(ARCHIVO_DEMOGRAFIA)
+
+    demografia["Voto"] = (
+        demografia["Voto"]
+        .astype(str)
+        .str.strip()
+        .str.lower()
+        .replace({"sí": "si"})
+    )
+
+    votaron = demografia[
+        demografia["Voto"] == "si"
+    ]
+
+    # Votantes atendidos por género
+
+    genero = votaron["Genero"].value_counts()
+
+    plt.figure(figsize=(8, 6))
+
+    barras = plt.bar(
+        genero.index,
+        genero.values,
+        color=["steelblue", "mediumpurple"][:len(genero)]
+    )
+
+    plt.bar_label(barras, padding=3)
+
+    plt.title(
+        "Votantes que emitieron su voto por género",
+        fontsize=14,
+        fontweight="bold"
+    )
+
+    plt.ylabel("Número de votantes")
+    plt.ylim(0, max(1, genero.max() * 1.2) if not genero.empty else 1)
+    plt.grid(axis="y", alpha=0.2)
+
+    guardar_grafica("07_atendidos_genero.png")
+
+
+    # 11. VOTANTES ATENDIDOS POR GRUPO DE EDAD
+
+    orden_edades = [
+        "18-29",
+        "30-44",
+        "45-64",
+        "65+"
+    ]
+
+    edades = (
+        votaron["Grupo_edad"]
+        .value_counts()
+        .reindex(orden_edades, fill_value=0)
+    )
+
+    plt.figure(figsize=(9, 6))
+
+    barras = plt.bar(
+        edades.index,
+        edades.values,
+        color=[
+            "#60A5FA",
+            "#34D399",
+            "#FBBF24",
+            "#A78BFA"
+        ]
+    )
+
+    plt.bar_label(barras, padding=3)
+
+    plt.title(
+        "Votantes que emitieron su voto por grupo de edad",
+        fontsize=14,
+        fontweight="bold"
+    )
+
+    plt.xlabel("Grupo de edad")
+    plt.ylabel("Número de votantes")
+    plt.ylim(0, max(1, edades.max() * 1.2))
+    plt.grid(axis="y", alpha=0.2)
+
+    guardar_grafica("08_atendidos_edad.png")
+
+
+    # 12. PARTICIPACIÓN DE LOS AGENTES SIMULADOS
+
+    total_votantes = len(demografia)
+    total_votaron = len(votaron)
+
+    total_no_votaron = (
+        demografia["Voto"] == "no"
+    ).sum()
+
+    total_sin_clasificar = (
+        total_votantes
+        - total_votaron
+        - total_no_votaron
+    )
+
+    participacion = (
+        total_votaron / total_votantes * 100
+        if total_votantes > 0 else 0
+    )
+
+    plt.figure(figsize=(8, 7))
+
+    if total_votantes > 0:
+
+        cantidades = [
+            total_votaron,
+            total_no_votaron,
+            total_sin_clasificar
+        ]
+
+        etiquetas = [
+            "Emitieron su voto",
+            "No emitieron su voto",
+            "Sin clasificar"
+        ]
+
+        colores = [
+            "seagreen",
+            "lightcoral",
+            "gray"
+        ]
+
+        activos = [
+            (n, e, c)
+            for n, e, c in zip(
+                cantidades, etiquetas, colores
+            )
+            if n > 0
+        ]
+
+        plt.pie(
+            [a[0] for a in activos],
+            labels=[a[1] for a in activos],
+            colors=[a[2] for a in activos],
+            autopct="%1.1f%%",
+            startangle=90,
+            wedgeprops={"width": 0.45}
+        )
+
+        plt.text(
+            0, 0,
+            f"{total_votantes}\nagentes",
+            ha="center",
+            va="center",
+            fontsize=15,
+            fontweight="bold"
+        )
+
+    else:
+        plt.text(0.5, 0.5, "Sin datos", ha="center")
+
+    plt.title(
+        "Participación de los votantes simulados",
+        fontsize=14,
+        fontweight="bold"
+    )
+
+    guardar_grafica("09_participacion.png")
+
+
+    # 13. PARTICIPACIÓN POR GRUPO DE EDAD
+
+    participacion_edad = pd.crosstab(
+        demografia["Grupo_edad"],
+        demografia["Voto"],
+        normalize="index"
+    ) * 100
+
+    participacion_edad = (
+        participacion_edad
+        .reindex(orden_edades)
+        .dropna(how="all")
+        .fillna(0)
+    )
+
+    participacion_edad = participacion_edad.reindex(
+        columns=["si", "no"],
+        fill_value=0
+    )
+
+    if not participacion_edad.empty:
+
+        participacion_edad.plot(
+            kind="bar",
+            stacked=True,
+            figsize=(10, 6),
+            color=["seagreen", "lightcoral"]
+        )
+
+        plt.title(
+            "Participación electoral por grupo de edad",
+            fontsize=14,
+            fontweight="bold"
+        )
+
+        plt.xlabel("Grupo de edad")
+        plt.ylabel("Porcentaje de agentes")
+        plt.xticks(rotation=0)
+        plt.ylim(0, 100)
+        plt.legend(["Votaron", "No votaron"])
+        plt.grid(axis="y", alpha=0.2)
+
+        guardar_grafica("10_participacion_edad.png")
+
+    print("\nRESUMEN DEMOGRÁFICO")
+    print(f"Total de agentes: {total_votantes}")
+    print(f"Emitieron su voto: {total_votaron}")
+    print(f"No votaron: {total_no_votaron}")
+    print(f"Participación simulada: {participacion:.2f}%")
+
+else:
+    print("No se encontró demografia_votantes.csv")
+
+
+# 14. ARCHIVOS PENDIENTES DEL MODELO DEFINITIVO
+
+ARCHIVO_VOTANTES = CARPETA / "votantes.csv"
+ARCHIVO_ETAPAS = CARPETA / "etapas.csv"
+
+if not ARCHIVO_VOTANTES.exists():
+    print(
+        "\nPendiente: votantes.csv para generar "
+        "la gráfica de llegadas por hora."
+    )
+
+if not ARCHIVO_ETAPAS.exists():
+    print(
+        "Pendiente: etapas.csv para generar "
+        "la gráfica de duración de etapas."
+    )
+
+print("\nGeneración de gráficas disponibles finalizada.")
