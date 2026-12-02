@@ -604,21 +604,151 @@ else:
     print("No se encontró demografia_votantes.csv")
 
 
-# 14. ARCHIVOS PENDIENTES DEL MODELO DEFINITIVO
+# 14. LLEGADAS DE VOTANTES POR HORA
 
 ARCHIVO_VOTANTES = CARPETA / "votantes.csv"
 ARCHIVO_ETAPAS = CARPETA / "etapas.csv"
 
-if not ARCHIVO_VOTANTES.exists():
-    print(
-        "\nPendiente: votantes.csv para generar "
-        "la gráfica de llegadas por hora."
+if ARCHIVO_VOTANTES.exists():
+
+    votantes = pd.read_csv(ARCHIVO_VOTANTES)
+
+    votantes["Hora"] = pd.to_datetime(
+        votantes["Hora_llegada"],
+        format="%H:%M",
+        errors="coerce"
+    ).dt.hour
+
+    llegadas = (
+        votantes.groupby("Hora")
+        .size()
+        .reindex(range(7, 19), fill_value=0)
     )
 
-if not ARCHIVO_ETAPAS.exists():
-    print(
-        "Pendiente: etapas.csv para generar "
-        "la gráfica de duración de etapas."
+    plt.figure(figsize=(12, 6))
+
+    barras = plt.bar(
+        [f"{hora:02d}:00" for hora in llegadas.index],
+        llegadas.values,
+        color="steelblue",
+        edgecolor="black",
+        alpha=0.85
     )
 
-print("\nGeneración de gráficas disponibles finalizada.")
+    for barra in barras:
+        cantidad = barra.get_height()
+
+        if cantidad > 0:
+            plt.text(
+                barra.get_x() + barra.get_width() / 2,
+                cantidad + 0.3,
+                str(int(cantidad)),
+                ha="center",
+                fontweight="bold"
+            )
+
+    plt.title(
+        "Llegadas de votantes por hora",
+        fontsize=14,
+        fontweight="bold"
+    )
+
+    plt.xlabel("Hora del día")
+    plt.ylabel("Número de votantes")
+    plt.xticks(rotation=45)
+    plt.ylim(0, max(llegadas.max() * 1.15, 1))
+    plt.grid(axis="y", alpha=0.2)
+
+    guardar_grafica("11_llegadas_por_hora.png")
+
+    print("\nRESUMEN DE LLEGADAS")
+    print(f"Total de llegadas: {llegadas.sum()}")
+    print(f"Hora de mayor llegada: {llegadas.idxmax():02d}:00")
+    print(f"Votantes en hora pico: {llegadas.max()}")
+
+else:
+    print("No se encontró votantes.csv")
+
+
+# 15. DURACIÓN DE LAS ETAPAS ELECTORALES
+
+if ARCHIVO_ETAPAS.exists():
+
+    etapas = pd.read_csv(ARCHIVO_ETAPAS)
+
+    nombres_etapas = {
+        "Instalacion": "Instalación",
+        "Votacion": "Votación",
+        "Escrutinio": "Escrutinio",
+        "Acta": "Firma del acta",
+        "PREP": "Traslado y PREP"
+    }
+
+    etapas["Nombre"] = etapas["Etapa"].replace(
+        nombres_etapas
+    )
+
+    colores = [
+        "steelblue",
+        "seagreen",
+        "darkorange",
+        "mediumpurple",
+        "slategray"
+    ]
+
+    plt.figure(figsize=(12, 6))
+
+    barras = plt.barh(
+        etapas["Nombre"],
+        etapas["Duracion_min"],
+        color=colores,
+        edgecolor="black",
+        alpha=0.85
+    )
+
+    for barra, duracion in zip(
+        barras, etapas["Duracion_min"]
+    ):
+        plt.text(
+            barra.get_width() + 5,
+            barra.get_y() + barra.get_height() / 2,
+            f"{duracion:.2f} min",
+            va="center",
+            fontweight="bold"
+        )
+
+    plt.gca().invert_yaxis()
+
+    plt.title(
+        "Duración de las etapas de la jornada electoral",
+        fontsize=14,
+        fontweight="bold"
+    )
+
+    plt.xlabel("Duración en minutos")
+    plt.ylabel("Etapa electoral")
+    plt.xlim(0, etapas["Duracion_min"].max() * 1.25)
+    plt.grid(axis="x", alpha=0.2)
+
+    guardar_grafica("12_duracion_etapas.png")
+
+    print("\nRESUMEN DE ETAPAS")
+
+    for _, etapa in etapas.iterrows():
+        print(
+            f"{etapa['Nombre']}: "
+            f"{etapa['Hora_inicio']} - "
+            f"{etapa['Hora_fin']} | "
+            f"{etapa['Duracion_min']:.2f} min"
+        )
+
+    print(
+        f"Duración total de la jornada: "
+        f"{etapas['Duracion_min'].sum():.2f} min"
+    )
+
+else:
+    print("No se encontró etapas.csv")
+
+
+print("\nGeneración de gráficas finalizada.")
