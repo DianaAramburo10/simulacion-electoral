@@ -1,0 +1,9 @@
+﻿Partido,Metodo,MAE,Periodos_evaluados
+AJV,Tendencia,1.7805,41
+AJV,Promedio móvil,6.1057,41
+AJV,Suavización exponencial,9.8028,41
+AJV,Promedio simple,38.1171,41
+PTA,Tendencia,2.1463,41
+PTA,Promedio móvil,7.8862,41
+PTA,Suavización exponencial,12.8432,41
+PTA,Promedio simple,51.3101,41
