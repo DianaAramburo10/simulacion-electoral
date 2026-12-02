@@ -12,10 +12,9 @@ from modelo_electoral import ModeloElectoral
 # Configuración original del modo demo
 BASE = {
     "n_demo": 80,
-    "intervalo_llegadas": 1.5,
+    "intervalo_llegadas": 2.5,
     "num_mamparas": 3
 }
-
 # Cambiar una variable a la vez
 ESCENARIOS = {
     "Numero de votantes": [
@@ -25,7 +24,7 @@ ESCENARIOS = {
     ],
     "Intervalo de llegadas": [
         ("1.0 min", {"intervalo_llegadas": 1.0}),
-        ("1.5 min", {"intervalo_llegadas": 1.5}),
+        ("2.5 min", {"intervalo_llegadas": 2.5}),
         ("3.0 min", {"intervalo_llegadas": 3.0})
     ],
     "Numero de mamparas": [
