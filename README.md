@@ -2,12 +2,20 @@
 
 ## Estructura del proyecto
 
-| Archivo | Descripción |
+| Archivo o carpeta | Descripción |
 |---|---|
-| modelo_electoral.py | Modelo principal de la simulación y comportamiento de los agentes. |
-| requirements.txt | Dependencias necesarias para ejecutar el proyecto. |
-| README.md | Documentación del proyecto. |
-| .gitignore | Archivos y carpetas que no se deben subir al repositorio. |
+| `modelo_electoral.py` | Modelo principal de la simulación y comportamiento de los agentes. |
+| `graficas_electorales.py` | Generación de gráficas e indicadores de la jornada electoral. |
+| `experimentos.py` | Evaluación del modelo bajo diferentes escenarios experimentales. |
+| `series_tiempo.py` | Análisis de series temporales y métodos de pronóstico electoral. |
+| `densidades.py` | Generación de histogramas y funciones de densidad de probabilidad. |
+| `requirements.txt` | Dependencias necesarias para ejecutar el proyecto. |
+| `README.md` | Documentación general del proyecto. |
+| `.gitignore` | Archivos y carpetas excluidos del repositorio. |
+| `docs/` | Documentación técnica del modelo electoral. |
+| `graficas/` | Gráficas del análisis electoral y estadístico. |
+| `experimentos_resultados/` | Resultados individuales y comparativos de los experimentos. |
+| `Unity/` | Proyecto de visualización tridimensional de la simulación. |
 
 ## Instalación y ejecución
 
@@ -70,7 +78,9 @@ Al ejecutar la simulación se generan automáticamente los siguientes archivos:
 ## Consideraciones importantes
 
 - No subir la carpeta .venv.
-- No subir archivos temporales o generados automáticamente.
+- No subir archivos temporales ni resultados de ejecuciones
+  provisionales. Se permite incluir las gráficas y los resultados
+  experimentales definitivos utilizados como evidencia del proyecto.
 - Actualizar requirements.txt si se agregan nuevas dependencias.
 - Probar el funcionamiento del código antes de subir cambios.
 - Documentar las nuevas funcionalidades.
@@ -103,6 +113,8 @@ Las gráficas se almacenan en la carpeta `graficas/`.
 | `10_participacion_edad.png` | Porcentaje de participación por grupo de edad. |
 | `11_llegadas_por_hora.png` | Distribución de llegadas durante la jornada. |
 | `12_duracion_etapas.png` | Duración de las etapas electorales. |
+| `13_series_tiempo.png` | Evolución de votos acumulados y comparación de cuatro métodos de pronóstico electoral. |
+| `14_densidades.png` | Histogramas y funciones de densidad teórica de las distribuciones Uniforme, Normal, Gamma y Beta. |
 
 ### Resultados del modo demostración
 
@@ -135,6 +147,130 @@ La mayor concentración de llegadas se registró entre las 08:00 y las 08:59, co
 | Firma del acta | 16.74 minutos |
 | Traslado y PREP | 34.35 minutos |
 | **Total** | **861.81 minutos** |
+
+## Análisis estadístico y pronósticos electorales
+
+Como complemento al análisis de la simulación multiagente, se incorporaron herramientas estadísticas que permiten estudiar las distribuciones de probabilidad utilizadas en el modelo y analizar la evolución temporal de los votos emitidos durante la jornada electoral.
+
+### Funciones de densidad de probabilidad
+
+El archivo `densidades.py` permite comparar el comportamiento de cuatro distribuciones de probabilidad mediante histogramas normalizados y curvas de densidad teórica.
+
+Para ejecutar el programa:
+
+```bash
+python densidades.py
+```
+
+Se generan 1,000 muestras por distribución utilizando la semilla 3.
+
+| Distribución | Parámetros | Aplicación |
+|---|---|---|
+| Uniforme | a = 0.1, b = 0.5 | Combatividad de los representantes de partido. |
+| Normal | Media = 10, desviación estándar = 3 | Tiempo inicial del escrutinio. |
+| Gamma | Forma = 4, escala = 40 | Tiempo base de votación en mampara. |
+| Beta | Alpha = 114, beta = 186 | Proporción electoral del PTA como marginal de la distribución Dirichlet. |
+
+#### Resultados obtenidos
+
+| Distribución | Media teórica | Media muestral | Error relativo |
+|---|---:|---:|---:|
+| Uniforme | 0.3000 | 0.2986 | 0.47 % |
+| Normal | 10.0000 | 10.0874 | 0.87 % |
+| Gamma | 160.0000 | 159.5202 | 0.30 % |
+| Beta | 0.3800 | 0.3795 | 0.13 % |
+
+Las cuatro distribuciones presentan diferencias relativas inferiores al 1 % entre sus medias teóricas y muestrales.
+
+![Distribuciones de probabilidad](graficas/14_densidades.png)
+
+Las muestras se generan de manera independiente del modelo electoral, por lo que este análisis no modifica el comportamiento de los agentes ni los resultados de las simulaciones utilizadas en Unity.
+
+La distribución Normal representa la distribución base antes de aplicar el límite inferior de tres minutos establecido en el modelo. Asimismo, la distribución Beta se utiliza como herramienta de análisis de la distribución Dirichlet y no como un proceso aleatorio adicional dentro de la simulación.
+
+Estos resultados muestran consistencia entre las muestras y sus distribuciones teóricas, pero no constituyen una validación empírica de los parámetros frente a datos electorales reales.
+
+Para consultar la justificación completa de las distribuciones utilizadas, revisar [Distribuciones estadísticas](docs/distribuciones_estadisticas.md).
+
+### Series de tiempo y métodos de pronóstico
+
+El archivo `series_tiempo.py` analiza la evolución de los votos acumulados de los dos partidos individuales con mayor cantidad de votos emitidos en la elección presidencial.
+
+Los votos se agrupan en intervalos de 15 minutos utilizando el tiempo de salida de cada votante como aproximación al momento de emisión de su voto.
+
+Se implementaron cuatro métodos de pronóstico:
+
+| Método | Descripción |
+|---|---|
+| Tendencia | Estima el siguiente valor considerando la diferencia entre los dos periodos anteriores. |
+| Promedio simple | Utiliza el promedio de todos los valores observados anteriormente. |
+| Promedio móvil | Utiliza el promedio de los últimos tres periodos. |
+| Suavización exponencial | Asigna mayor importancia a las observaciones recientes mediante un factor de suavización de 0.3. |
+
+Para comparar el desempeño de los métodos se utiliza el error absoluto medio (MAE). Un valor menor indica una mayor cercanía entre los valores pronosticados y los observados en la simulación.
+
+Todos los métodos se evalúan sobre los mismos periodos para mantener condiciones comparables.
+
+#### Ejecución
+
+Primero se debe ejecutar una versión del modelo electoral que incluya la columna `Partido_presidencia` en el archivo `votantes.csv`.
+
+```bash
+python modelo_electoral.py --modo demo --seed 3
+python series_tiempo.py --modo demo
+python series_tiempo.py --modo jornada
+```
+
+El programa requiere los siguientes archivos:
+
+- `votantes.csv`: información individual de los votantes, incluyendo el partido seleccionado en Presidencia y su tiempo de salida.
+- `votantes_demo_seed3.csv`
+- `votantes_jornada_seed3.csv`
+- `Unity/SimulacionElectoral/Assets/Datos/eventos_unity_demo_seed3.json`
+- `Unity/SimulacionElectoral/Assets/Datos/eventos_unity_jornada_seed3.json`
+
+Los registros de eventos se consultan directamente desde
+los archivos utilizados por Unity, evitando duplicar
+información y manteniendo la correspondencia entre las
+simulaciones y sus análisis estadísticos.
+
+#### Archivos de salida
+
+| Archivo | Contenido |
+|---|---|
+| `graficas/13_series_tiempo_demo.png` | Pronósticos del modo demo, semilla 3. |
+| `graficas/13_series_tiempo_jornada.png` | Pronósticos del modo jornada, semilla 3. |
+| `graficas/errores_pronosticos_demo.csv` | Resultados del MAE en modo demo. |
+| `graficas/errores_pronosticos_jornada.csv` | Resultados del MAE en modo jornada. |
+
+#### Resultados de los pronósticos
+
+Se analizaron las simulaciones correspondientes a los modos demo y jornada, ambas ejecutadas con la semilla 3. En los dos escenarios, los partidos individuales con mayor cantidad de votos emitidos fueron el Partido del Taco (PTA) y Alianza Jalisco Verde (AJV).
+
+| Método | MAE promedio demo | MAE promedio jornada |
+|---|---:|---:|
+| Tendencia | 0.6500 | 1.9634 |
+| Promedio móvil | 1.2500 | 6.9960 |
+| Suavización exponencial | 2.0833 | 11.3230 |
+| Promedio simple | 8.7304 | 44.7136 |
+
+**Modo demo**
+
+![Series de tiempo en modo demo](graficas/13_series_tiempo_demo.png)
+
+**Modo jornada**
+
+![Series de tiempo en modo jornada](graficas/13_series_tiempo_jornada.png)
+
+El método de tendencia obtuvo el menor error absoluto medio en ambos escenarios y para ambos partidos. Esto se relaciona con su capacidad para adaptarse al crecimiento de los votos acumulados mediante las diferencias observadas entre periodos consecutivos.
+
+Por el contrario, el promedio simple presentó los errores más elevados, debido a que considera observaciones anteriores que incluyen cantidades acumuladas considerablemente menores.
+
+En el modo demo, los votos se concentran durante las primeras horas de la jornada, mientras que en el modo jornada se observa una distribución temporal más amplia.
+
+Estos resultados permiten comparar el desempeño de los métodos dentro de la simulación, pero no representan una predicción de elecciones reales ni garantizan que el método de tendencia sea superior en todos los escenarios posibles.
+
+Como limitación, el análisis utiliza la última salida registrada del agente como aproximación al momento de emisión del voto.
 
 ## Experimentos y análisis de resultados
 

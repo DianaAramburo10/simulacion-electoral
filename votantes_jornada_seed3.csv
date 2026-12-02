@@ -1,0 +1,425 @@
+﻿ID,Edad,Grupo_edad,Genero,Motivo_prioridad,Hora_llegada,Llegada_min,Espera_min,Hora_salida,Salida_min,Estado_final,Voto,Partido_presidencia
+1,27,18-29,Hombre,Ninguno,08:25,55.63,11.8,08:49,79.04,Finalizado,Si,AJV
+2,27,18-29,Mujer,embarazo,07:33,3.24,36.86,08:15,45.32,Finalizado,Si,PTA
+3,29,18-29,Mujer,Ninguno,13:35,365.74,0,13:39,369.39,Finalizado,Si,AJV
+4,29,18-29,Mujer,Ninguno,10:22,172.59,10.71,10:44,194.36,Finalizado,Si,PTA
+5,23,18-29,Hombre,Ninguno,17:15,585.07,0,17:20,590.91,Finalizado,Si,AJV
+6,23,18-29,Hombre,Ninguno,17:41,611.02,0,17:44,614.56,Finalizado,Si,PTA
+7,28,18-29,Mujer,Ninguno,15:26,476.31,0,15:29,479.15,Finalizado,Si,AJV
+8,28,18-29,Mujer,Ninguno,12:51,321.82,0,13:01,331.78,Finalizado,Si,FN
+9,19,18-29,Hombre,Ninguno,11:24,234.57,14.54,11:48,258.74,Finalizado,Si,PTA
+10,27,18-29,Mujer,Ninguno,12:17,287.34,8.95,12:36,306.0,Finalizado,Si,PTA
+11,19,18-29,Mujer,Ninguno,16:25,535.79,0,16:34,544.45,Finalizado,Si,PTA
+12,19,18-29,Mujer,Ninguno,10:51,201.7,16.51,11:18,228.11,Finalizado,Si,PTA
+13,23,18-29,Hombre,Ninguno,17:29,599.25,0.31,17:34,604.24,Finalizado,Si,MT
+14,21,18-29,Hombre,Ninguno,09:04,94.11,3.07,09:13,103.05,Finalizado,Si,PTA
+15,23,18-29,Mujer,Ninguno,09:00,90.21,1.4,09:08,98.44,Finalizado,Si,AJV
+16,28,18-29,Mujer,Ninguno,11:41,251.65,15.88,12:03,273.44,Finalizado,Si,MT
+17,26,18-29,Mujer,Ninguno,12:52,322.22,0,12:55,325.85,Finalizado,Si,AJV
+18,29,18-29,Hombre,Ninguno,08:08,38.61,22.47,08:43,73.93,Finalizado,Si,PTA
+19,19,18-29,Mujer,Ninguno,13:17,347.07,0,13:52,382.0,Finalizado,Si,AJV
+20,27,18-29,Mujer,Ninguno,15:14,464.53,0.81,15:21,471.41,Finalizado,Si,MT
+21,27,18-29,Mujer,Ninguno,10:55,205.77,20.08,11:24,234.78,Finalizado,Si,AJV
+22,27,18-29,Hombre,Ninguno,16:31,541.04,0,16:34,544.81,Finalizado,Si,FN
+23,20,18-29,Hombre,Ninguno,13:51,381.32,0,13:56,386.89,Finalizado,Si,PTA
+24,24,18-29,Mujer,Ninguno,09:34,124.83,0,09:40,130.02,Finalizado,Si,AJV
+25,19,18-29,Hombre,Ninguno,13:57,387.52,0,14:44,434.41,Finalizado,Si,MT
+26,22,18-29,Mujer,Ninguno,09:47,137.93,0,09:52,142.6,Finalizado,Si,AJV
+27,22,18-29,Mujer,Ninguno,13:44,374.54,25.28,14:40,430,Abandonó por estrés,No,
+28,23,18-29,Mujer,Ninguno,11:46,256.35,17.26,12:11,281.71,Finalizado,Si,MT
+29,28,18-29,Hombre,Ninguno,11:03,213.57,14.33,11:26,236.53,Finalizado,Si,FN
+30,29,18-29,Hombre,Ninguno,09:19,109.89,0,09:23,113.76,Finalizado,Si,PTA
+31,20,18-29,Mujer,Ninguno,08:08,38.19,21.24,08:37,68.0,Finalizado,Si,AJV
+32,29,18-29,Mujer,Ninguno,09:16,106.23,0,09:22,112.13,Finalizado,Si,AJV
+33,29,18-29,Mujer,Ninguno,16:47,557.89,0,16:51,561.51,Finalizado,Si,PTA
+34,22,18-29,Mujer,Ninguno,10:29,179.87,6.78,10:44,194.72,Finalizado,Si,AJV
+35,28,18-29,Mujer,Ninguno,08:30,60.03,6.97,08:37,67,Abandonó por estrés,No,
+36,28,18-29,Hombre,Ninguno,12:55,325.79,0,13:00,330.24,Finalizado,Si,PTA
+37,29,18-29,Hombre,Ninguno,09:03,93.8,2.8,09:18,108.06,Finalizado,Si,AJV
+38,21,18-29,Hombre,Ninguno,12:25,295.33,5.89,12:38,308.61,Finalizado,Si,PTA
+39,29,18-29,Mujer,Ninguno,10:00,150.16,1.19,10:10,160.24,Finalizado,Si,AJV
+40,20,18-29,Hombre,Ninguno,12:26,296.56,4.81,12:42,312.46,Finalizado,Si,PTA
+41,24,18-29,Hombre,Ninguno,09:05,95.66,2.44,09:14,104.2,Finalizado,Si,PTA
+42,27,18-29,Mujer,Ninguno,17:29,599.31,0.89,17:38,608.7,Finalizado,Si,AJV
+43,23,18-29,Mujer,Ninguno,07:45,15.09,33.69,08:25,55.37,Finalizado,Si,AJV
+44,26,18-29,Mujer,Ninguno,07:39,9.14,34.02,08:26,56.15,Finalizado,Si,PTA
+45,24,18-29,Mujer,Ninguno,15:33,483.2,0,15:35,485.29,Finalizado,Si,AJV
+46,21,18-29,Mujer,Ninguno,17:02,572.56,0,17:08,578.42,Finalizado,Si,MT
+47,25,18-29,Hombre,Ninguno,08:27,57.99,15.02,08:49,79.18,Finalizado,Si,MT
+48,19,18-29,Mujer,Ninguno,09:59,149.12,0.58,10:07,157.09,Finalizado,Si,PTA
+49,21,18-29,Mujer,Ninguno,09:04,94.75,2.6,09:13,103.31,Finalizado,Si,PTA
+50,19,18-29,Mujer,Ninguno,14:52,442.3,11.29,15:09,459.36,Finalizado,Si,AJV
+51,25,18-29,Hombre,Ninguno,10:11,161.52,5.42,10:20,170.68,Enviado a la casilla contigua,No,
+52,19,18-29,Hombre,Ninguno,09:55,145.86,0,10:03,153.33,Finalizado,Si,AJV
+53,27,18-29,Hombre,Ninguno,09:05,95.75,5.44,09:18,108.14,Finalizado,Si,PTA
+54,28,18-29,Mujer,Ninguno,09:26,116.64,0,09:35,125.9,Finalizado,Si,PTA
+55,25,18-29,Mujer,Ninguno,11:31,241.56,19.06,11:58,268.29,Finalizado,Si,AJV
+56,22,18-29,Hombre,Ninguno,07:48,18.87,34.13,08:23,53,Abandonó por estrés,No,
+57,18,18-29,Mujer,Ninguno,10:16,166.61,5.39,10:22,172,Abandonó por estrés,No,
+58,28,18-29,Mujer,Ninguno,15:14,464.84,0.93,15:23,473.38,Finalizado,Si,PTA
+59,24,18-29,Hombre,Ninguno,16:28,538.05,0,16:36,546.49,Finalizado,Si,PTA
+60,20,18-29,Mujer,Ninguno,10:16,166.98,10.45,10:36,186.55,Finalizado,Si,MT
+61,25,18-29,Mujer,Ninguno,10:42,192.56,8.81,11:02,212.64,Finalizado,Si,PTA
+62,23,18-29,Hombre,Ninguno,17:23,593.79,0,17:26,596.51,Finalizado,Si,PTA
+63,18,18-29,Mujer,Ninguno,10:11,162.0,7.1,10:24,174.15,Finalizado,Si,PTA
+64,29,18-29,Hombre,Ninguno,17:27,597.71,0,17:34,604.55,Finalizado,Si,FN
+65,20,18-29,Hombre,Ninguno,09:03,93.27,1.72,09:11,101.2,Finalizado,Si,AJV
+66,20,18-29,Mujer,discapacidad,09:08,98.72,1.72,09:15,105.43,Finalizado,Si,AJV
+67,27,18-29,Mujer,Ninguno,11:42,252.2,5.8,11:48,258,Abandonó por estrés,No,
+68,23,18-29,Mujer,Ninguno,11:45,255.4,17.11,12:13,283.14,Finalizado,Si,AJV
+69,29,18-29,Hombre,Ninguno,11:52,262.36,17.35,12:18,288.42,Finalizado,Si,MT
+70,19,18-29,Mujer,Ninguno,09:36,126.02,0,09:42,132.23,Finalizado,Si,MT
+71,23,18-29,Mujer,Ninguno,17:17,587.86,0,17:22,592.42,Finalizado,Si,AJV
+72,21,18-29,Hombre,Ninguno,16:59,569.19,0,17:02,572.45,Finalizado,Si,AJV
+73,19,18-29,Hombre,Ninguno,12:03,273.32,14.3,12:26,296.2,Finalizado,Si,AJV
+74,29,18-29,Mujer,Ninguno,16:35,545.06,0,16:39,549.12,Finalizado,Si,PTA
+75,23,18-29,Mujer,discapacidad,11:21,231.84,0.99,11:33,243.12,Finalizado,Si,PTA
+76,27,18-29,Mujer,Ninguno,12:05,275.09,14.7,12:27,297.72,Finalizado,Si,AJV
+77,18,18-29,Mujer,Ninguno,10:17,167.22,10.62,10:36,186.89,Finalizado,Si,MT
+78,29,18-29,Hombre,Ninguno,11:34,244.97,20.99,12:05,275.72,Finalizado,Si,PTA
+79,19,18-29,Mujer,Ninguno,15:55,505.09,0,16:00,510.09,Finalizado,Si,PTA
+80,25,18-29,Mujer,Ninguno,10:46,196.12,11.67,11:08,218.09,Finalizado,Si,MT
+81,24,18-29,Mujer,Ninguno,11:50,260.53,17.86,12:15,285.29,Finalizado,Si,MT
+82,23,18-29,Hombre,Ninguno,10:15,165.8,7.01,10:33,183.64,Finalizado,Si,PTA
+83,21,18-29,Mujer,Ninguno,13:31,361.84,24.83,15:00,450.87,Finalizado,Si,PTA
+84,22,18-29,Mujer,Ninguno,13:13,343.31,0,13:17,347.91,Finalizado,Si,AJV
+85,25,18-29,Hombre,Ninguno,10:37,187.76,12.52,10:58,208.77,Finalizado,Si,PTA
+86,23,18-29,Hombre,Ninguno,16:53,563.08,0,16:57,567.68,Finalizado,Si,PTA
+87,28,18-29,Mujer,Ninguno,14:19,409.44,34.18,14:58,448.39,Finalizado,Si,PTA
+88,25,18-29,Hombre,Ninguno,09:30,120.31,0,09:33,123.96,Finalizado,Si,FN
+89,26,18-29,Mujer,Ninguno,10:12,162.7,8.38,10:28,178.58,Finalizado,Si,PTA
+90,20,18-29,Mujer,Ninguno,15:44,494.01,0,15:47,497.75,Finalizado,Si,MT
+91,19,18-29,Hombre,Ninguno,11:22,232.34,14.73,11:44,254.72,Finalizado,Si,AJV
+92,24,18-29,Hombre,Ninguno,08:47,77.45,7.55,09:05,95.87,Finalizado,Si,AJV
+93,21,18-29,Hombre,Ninguno,09:58,148.83,0.35,10:03,153.37,Finalizado,Si,PTA
+94,32,30-44,Hombre,Ninguno,09:41,131.87,0,09:48,138.5,Finalizado,Si,AJV
+95,38,30-44,Hombre,Ninguno,08:31,61.09,16.76,08:56,86.38,Finalizado,Si,AJV
+96,31,30-44,Hombre,Ninguno,10:00,150.35,1.51,10:12,162.25,Finalizado,Si,MT
+97,36,30-44,Mujer,Ninguno,09:34,124.14,0,09:37,127.19,Enviado a la casilla contigua,No,
+98,39,30-44,Hombre,Ninguno,12:17,287.05,8.52,12:32,302.23,Finalizado,Si,AJV
+99,34,30-44,Mujer,Ninguno,17:24,594.85,0,17:32,602.4,Finalizado,Si,FN
+100,30,30-44,Mujer,Ninguno,15:48,498.11,0,15:50,500.57,Finalizado,Si,AJV
+101,36,30-44,Hombre,discapacidad,11:37,247.83,0.54,11:51,261.42,Finalizado,Si,AJV
+102,38,30-44,Hombre,Ninguno,15:26,476.04,0,15:31,481.67,Finalizado,Si,AJV
+103,35,30-44,Hombre,Ninguno,17:28,598.61,0,17:36,606.55,Finalizado,Si,MT
+104,30,30-44,Mujer,Ninguno,11:25,235.88,14.43,11:52,262.13,Finalizado,Si,FN
+105,36,30-44,Hombre,discapacidad,10:11,161.8,4.0,10:19,169.91,Finalizado,Si,AJV
+106,37,30-44,Hombre,Ninguno,08:33,63.98,14.59,09:01,91.49,Finalizado,Si,PTA
+107,36,30-44,Hombre,Ninguno,11:08,218.71,21.36,11:38,248.21,Finalizado,Si,MT
+108,36,30-44,Hombre,Ninguno,09:07,97.28,5.05,09:18,108.59,Finalizado,Si,AJV
+109,36,30-44,Mujer,Ninguno,12:33,303.61,3.56,12:45,315.44,Finalizado,Si,MT
+110,34,30-44,Mujer,Ninguno,10:12,162.98,9.09,10:31,181.04,Finalizado,Si,FN
+111,42,30-44,Hombre,Ninguno,17:18,588.67,0,17:25,595.17,Finalizado,Si,AJV
+112,36,30-44,Hombre,Ninguno,10:36,186.04,13.21,10:58,208.51,Finalizado,Si,PTA
+113,42,30-44,Mujer,Ninguno,14:28,418.96,25.34,15:04,454.32,Finalizado,Si,AJV
+114,43,30-44,Mujer,Ninguno,17:19,589.8,0,17:27,597.44,Finalizado,Si,MT
+115,30,30-44,Hombre,Ninguno,10:04,154.69,5.13,10:17,167.92,Finalizado,Si,PTA
+116,43,30-44,Hombre,discapacidad,11:00,210.51,1.83,11:12,222.43,Finalizado,Si,FN
+117,40,30-44,Mujer,Ninguno,08:12,42.65,19.93,08:40,70.16,Finalizado,Si,AJV
+118,44,30-44,Mujer,Ninguno,14:38,428.75,18.67,15:03,453.74,Finalizado,Si,PTA
+119,36,30-44,Hombre,Ninguno,16:16,526.89,0,16:20,530.76,Finalizado,Si,PTA
+120,44,30-44,Mujer,Ninguno,09:22,112.37,0,09:26,116.11,Finalizado,Si,AJV
+121,34,30-44,Mujer,Ninguno,10:56,206.83,19.14,11:21,231.92,Finalizado,Si,AJV
+122,39,30-44,Hombre,Ninguno,08:41,71.46,11.96,09:00,90.27,Finalizado,Si,FN
+123,43,30-44,Mujer,Ninguno,11:33,243.93,17.87,12:01,271.46,Finalizado,Si,PTA
+124,43,30-44,Hombre,Ninguno,09:27,117.58,0,09:31,121.1,Finalizado,Si,PTA
+125,38,30-44,Mujer,Ninguno,11:19,229.6,14.16,11:39,249.14,Finalizado,Si,FN
+126,43,30-44,Mujer,Ninguno,10:14,164.95,7.84,10:33,183.89,Finalizado,Si,PTA
+127,36,30-44,Mujer,Ninguno,16:25,535.15,0,16:33,543.57,Finalizado,Si,MT
+128,42,30-44,Mujer,Ninguno,17:56,626.51,0,17:59,629.7,Finalizado,Si,AJV
+129,35,30-44,Hombre,Ninguno,10:21,171.32,10.8,10:38,188.1,Finalizado,Si,MT
+130,30,30-44,Hombre,Ninguno,15:26,476.55,0,15:33,483.36,Finalizado,Si,PTA
+131,36,30-44,Mujer,Ninguno,10:18,168.18,11.99,10:40,190.3,Finalizado,Si,MT
+132,36,30-44,Hombre,Ninguno,09:41,131.66,0,09:45,135.94,Finalizado,Si,AJV
+133,40,30-44,Hombre,Ninguno,09:34,124.27,0,09:37,127.82,Finalizado,Si,AJV
+134,30,30-44,Hombre,Ninguno,16:10,520.37,0,16:15,525.32,Finalizado,Si,PTA
+135,40,30-44,Mujer,Ninguno,08:25,55.3,11.28,08:47,77.09,Finalizado,Si,PTA
+136,35,30-44,Hombre,Ninguno,10:04,154.1,4.13,10:18,168.53,Finalizado,Si,PTA
+137,34,30-44,Hombre,Ninguno,08:11,41.78,19.97,08:42,72.53,Finalizado,Si,PTA
+138,33,30-44,Hombre,Ninguno,11:54,264.08,17.96,12:18,288.12,Finalizado,Si,PTA
+139,31,30-44,Mujer,Ninguno,11:09,219.21,22.91,11:35,245.86,Finalizado,Si,MT
+140,34,30-44,Hombre,Ninguno,09:37,127.24,0,09:44,134.18,Finalizado,Si,PTA
+141,33,30-44,Hombre,Ninguno,08:05,35.38,23.23,08:36,66.14,Finalizado,Si,PTA
+142,31,30-44,Mujer,Ninguno,09:28,118.11,0,09:32,122.86,Finalizado,Si,AJV
+143,43,30-44,Mujer,Ninguno,15:49,499.08,0,15:54,504.44,Finalizado,Si,FN
+144,34,30-44,Hombre,Ninguno,07:35,5.39,36.55,08:20,50.27,Finalizado,Si,MT
+145,40,30-44,Hombre,Ninguno,09:32,122.82,0,09:38,128.93,Finalizado,Si,PTA
+146,35,30-44,Hombre,Ninguno,11:05,215.39,23.99,11:34,244.57,Finalizado,Si,MT
+147,43,30-44,Mujer,Ninguno,13:54,384.55,19.11,15:05,455.7,Finalizado,Si,MT
+148,40,30-44,Hombre,Ninguno,14:30,420.79,24.07,15:02,452.81,Finalizado,Si,AJV
+149,36,30-44,Mujer,Ninguno,12:15,285.59,6.78,12:32,302.97,Finalizado,Si,MT
+150,33,30-44,Mujer,Ninguno,11:01,211.24,16.15,11:26,236.49,Finalizado,Si,MT
+151,44,30-44,Mujer,embarazo,07:52,22.65,25.97,08:27,57.02,Finalizado,Si,MT
+152,37,30-44,Hombre,Ninguno,17:47,617.58,0,17:59,629.4,Finalizado,Si,AJV
+153,40,30-44,Hombre,Ninguno,17:00,570.46,0,17:04,574.61,Finalizado,Si,AJV
+154,37,30-44,Mujer,Ninguno,11:09,219.15,20.93,11:36,246.32,Finalizado,Si,PTA
+155,31,30-44,Mujer,embarazo,13:42,372.17,0,13:49,379.37,Finalizado,Si,PTA
+156,43,30-44,Hombre,Ninguno,10:10,160.59,5.92,10:21,171.81,Finalizado,Si,PTA
+157,32,30-44,Hombre,Ninguno,16:14,524.47,0,16:18,528.13,Finalizado,Si,PTA
+158,32,30-44,Hombre,Ninguno,17:47,617.53,0,17:51,621.09,Finalizado,Si,FN
+159,36,30-44,Hombre,Ninguno,10:34,184.49,9.71,10:54,204.81,Finalizado,Si,MT
+160,31,30-44,Hombre,Ninguno,09:54,144.73,0.34,10:01,151.97,Finalizado,Si,FN
+161,31,30-44,Mujer,Ninguno,10:53,203.82,21.4,11:20,230.04,Finalizado,Si,PTA
+162,32,30-44,Mujer,Ninguno,14:47,437.44,12.07,15:07,457.48,Finalizado,Si,PTA
+163,31,30-44,Hombre,Ninguno,10:47,197.89,12.25,11:13,223.33,Finalizado,Si,PTA
+164,40,30-44,Mujer,Ninguno,11:57,267.96,17.83,12:23,293.72,Finalizado,Si,MT
+165,43,30-44,Mujer,Ninguno,09:12,102.93,1.39,09:20,110.57,Finalizado,Si,AJV
+166,41,30-44,Mujer,Ninguno,10:44,194.97,9.3,11:05,215.65,Finalizado,Si,FN
+167,39,30-44,Mujer,Ninguno,15:15,465.08,4.12,15:24,474.61,Finalizado,Si,AJV
+168,39,30-44,Mujer,Ninguno,08:16,46.79,18.54,08:43,73.94,Finalizado,Si,FN
+169,44,30-44,Mujer,Ninguno,07:46,16.65,32.9,08:27,57.75,Finalizado,Si,PTA
+170,39,30-44,Mujer,Ninguno,11:11,221.01,21.64,11:37,247.87,Finalizado,Si,MT
+171,35,30-44,Hombre,Ninguno,07:30,0.55,40.39,08:16,46.53,Finalizado,Si,AJV
+172,40,30-44,Mujer,Ninguno,16:47,557.2,0,16:49,559.87,Finalizado,Si,PTA
+173,40,30-44,Hombre,Ninguno,15:21,471.24,0,15:28,478.41,Finalizado,Si,AJV
+174,41,30-44,Hombre,Ninguno,11:41,251.8,15.89,12:05,275.89,Finalizado,Si,PTA
+175,36,30-44,Hombre,Ninguno,09:54,144.57,0,09:59,149.81,Finalizado,Si,FN
+176,34,30-44,Mujer,Ninguno,13:18,348.22,0,13:18,348.22,Desistió (lluvia),No,
+177,35,30-44,Hombre,Ninguno,15:12,462.71,2.39,15:22,472.55,Finalizado,Si,MT
+178,41,30-44,Hombre,Ninguno,10:02,152.7,0.44,10:13,163.46,Finalizado,Si,PTA
+179,33,30-44,Mujer,Ninguno,15:42,492.66,0,15:51,501.93,Finalizado,Si,PTA
+180,34,30-44,Mujer,Ninguno,14:52,442.12,8.79,15:13,463.18,Finalizado,Si,PTA
+181,36,30-44,Hombre,Ninguno,11:44,254.74,17.53,12:09,279.48,Finalizado,Si,MT
+182,33,30-44,Mujer,Ninguno,12:21,291.55,6.02,12:40,310.12,Finalizado,Si,MT
+183,42,30-44,Hombre,Ninguno,12:06,276.94,14.4,12:30,300.21,Finalizado,Si,AJV
+184,33,30-44,Hombre,Ninguno,12:04,274.5,13.35,12:27,297.67,Finalizado,Si,PTA
+185,33,30-44,Mujer,Ninguno,09:43,133.9,0,09:49,139.27,Finalizado,Si,AJV
+186,38,30-44,Hombre,Ninguno,10:44,194.71,7.7,11:00,210.23,Finalizado,Si,MT
+187,44,30-44,Hombre,Ninguno,14:16,406.33,30.22,14:56,446.79,Finalizado,Si,AJV
+188,37,30-44,Hombre,Ninguno,17:34,604.47,0,17:38,608.31,Finalizado,Si,MT
+189,40,30-44,Mujer,Ninguno,09:09,99.98,2.48,09:20,110.98,Finalizado,Si,PTA
+190,43,30-44,Mujer,Ninguno,08:41,71.31,9.39,09:00,90.93,Finalizado,Si,MT
+191,34,30-44,Mujer,Ninguno,14:50,440.55,10.07,15:10,460.17,Finalizado,Si,FN
+192,39,30-44,Mujer,Ninguno,17:21,591.72,0,17:26,596.53,Finalizado,Si,FN
+193,43,30-44,Mujer,Ninguno,09:33,123.55,0,09:42,132.19,Finalizado,Si,PTA
+194,33,30-44,Hombre,Ninguno,10:31,181.92,7.33,10:45,195.72,Finalizado,Si,MT
+195,38,30-44,Mujer,Ninguno,08:59,89.87,1.41,09:08,98.01,Finalizado,Si,PTA
+196,37,30-44,Mujer,Ninguno,11:25,235.99,19.21,11:57,267.72,Finalizado,Si,MT
+197,39,30-44,Hombre,Ninguno,08:02,32.44,23.86,08:33,63.06,Finalizado,Si,AJV
+198,38,30-44,Mujer,Ninguno,15:04,454.92,3.66,15:20,470.1,Finalizado,Si,FN
+199,35,30-44,Mujer,Ninguno,10:45,195.65,9.66,11:03,213.19,Finalizado,Si,PTA
+200,39,30-44,Hombre,discapacidad,16:10,520.7,0,16:16,526.65,Finalizado,Si,FN
+201,36,30-44,Mujer,Ninguno,16:28,538.33,0,16:39,549.85,Finalizado,Si,PTA
+202,43,30-44,Mujer,Ninguno,12:31,301.94,4.09,12:44,314.54,Finalizado,Si,AJV
+203,35,30-44,Hombre,Ninguno,08:47,77.02,7.21,09:03,93.51,Finalizado,Si,MT
+204,42,30-44,Hombre,Ninguno,09:01,91.28,2.98,09:11,101.11,Finalizado,Si,PTA
+205,43,30-44,Mujer,Ninguno,13:15,345.5,0,13:18,348.28,Finalizado,Si,PTA
+206,41,30-44,Mujer,Ninguno,16:02,512.34,0,16:05,515.71,Finalizado,Si,MT
+207,44,30-44,Hombre,Ninguno,17:10,580.3,0,17:14,584.4,Finalizado,Si,PTA
+208,32,30-44,Mujer,Ninguno,09:48,138.82,0.17,09:53,143.3,Finalizado,Si,AJV
+209,36,30-44,Mujer,Ninguno,09:29,119.23,0,09:32,122.56,Finalizado,Si,PTA
+210,31,30-44,Hombre,Ninguno,09:44,134.91,0,09:51,141.4,Finalizado,Si,FN
+211,39,30-44,Hombre,Ninguno,17:25,595.71,0,17:30,600.99,Finalizado,Si,AJV
+212,41,30-44,Hombre,Ninguno,08:48,78.28,9.64,09:04,94.12,Finalizado,Si,MT
+213,39,30-44,Hombre,Ninguno,09:05,95.74,4.89,09:15,105.42,Finalizado,Si,AJV
+214,35,30-44,Mujer,Ninguno,12:56,326.95,0,13:00,330.36,Finalizado,Si,MT
+215,33,30-44,Hombre,Ninguno,10:02,152.72,1.23,10:16,166.97,Finalizado,Si,AJV
+216,40,30-44,Mujer,Ninguno,16:26,536.4,0,16:32,542.24,Finalizado,Si,AJV
+217,40,30-44,Hombre,Ninguno,14:15,405.98,29.96,14:55,445.79,Finalizado,Si,MT
+218,42,30-44,Hombre,Ninguno,17:56,626.64,0,18:00,630.83,Finalizado,Si,AJV
+219,31,30-44,Mujer,Ninguno,11:21,231.91,14.5,11:42,252.38,Finalizado,Si,AJV
+220,33,30-44,Mujer,Ninguno,17:17,587.31,0,17:22,592.32,Finalizado,Si,PTA
+221,37,30-44,Mujer,Ninguno,09:38,128.61,0,09:46,136.68,Finalizado,Si,PTA
+222,64,45-64,Hombre,Ninguno,11:55,265.08,16.96,12:20,290.32,Finalizado,Si,FN
+223,48,45-64,Hombre,Ninguno,12:28,298.58,3.64,12:43,313.03,Finalizado,Si,PTA
+224,58,45-64,Mujer,Ninguno,11:04,214.74,16.84,11:33,243.32,Finalizado,Si,PTA
+225,62,45-64,Mujer,Ninguno,09:23,113.54,0,09:29,119.75,Finalizado,Si,PTA
+226,59,45-64,Mujer,Ninguno,17:26,596.88,0,17:33,603.3,Finalizado,Si,AJV
+227,61,45-64,Mujer,Ninguno,14:54,444.33,10.2,15:16,466.51,Finalizado,Si,PTA
+228,45,45-64,Hombre,Ninguno,09:44,134.83,0,09:49,139.04,Finalizado,Si,MT
+229,62,45-64,Hombre,Ninguno,11:05,215.36,24.03,11:33,243.85,Finalizado,Si,AJV
+230,60,45-64,Hombre,Ninguno,12:41,311.55,0,12:48,318.79,Finalizado,Si,AJV
+231,59,45-64,Mujer,Ninguno,10:35,185.86,8.87,10:52,202.2,Finalizado,Si,FN
+232,51,45-64,Mujer,discapacidad,08:25,55.1,0.2,08:38,68.1,Finalizado,Si,AJV
+233,56,45-64,Hombre,Ninguno,15:00,450.87,6.39,15:19,469.97,Finalizado,Si,AJV
+234,64,45-64,Mujer,Ninguno,12:03,273.19,14.08,12:25,295.89,Finalizado,Si,MT
+235,55,45-64,Hombre,Ninguno,10:01,151.27,1.24,10:13,163.33,Finalizado,Si,MT
+236,52,45-64,Mujer,Ninguno,08:49,79.71,0,08:59,89,Retirado por pelea,No,
+237,58,45-64,Hombre,Ninguno,15:30,480.09,0,15:37,487.93,Finalizado,Si,AJV
+238,51,45-64,Mujer,Ninguno,09:59,149.15,0.75,10:04,154.49,Finalizado,Si,PTA
+239,45,45-64,Hombre,Ninguno,07:54,24.91,30.46,08:31,61.85,Finalizado,Si,AJV
+240,56,45-64,Mujer,Ninguno,12:14,284.82,6.65,12:30,300.42,Finalizado,Si,AJV
+241,47,45-64,Mujer,Ninguno,14:16,406.4,33.32,14:56,446.97,Finalizado,Si,AJV
+242,56,45-64,Hombre,Ninguno,11:55,265.43,17.67,12:20,290.79,Finalizado,Si,PTA
+243,49,45-64,Hombre,Ninguno,11:48,258.54,17.71,12:13,283.53,Finalizado,Si,PTA
+244,51,45-64,Hombre,Ninguno,08:34,64.74,14.96,08:58,88.72,Finalizado,Si,PTA
+245,63,45-64,Hombre,Ninguno,16:10,520.56,0,16:16,526.21,Finalizado,Si,MT
+246,55,45-64,Hombre,Ninguno,13:58,388.21,0,14:44,434.66,Finalizado,Si,PTA
+247,51,45-64,Mujer,Ninguno,17:47,617.89,0,17:52,622.12,Finalizado,Si,MT
+248,59,45-64,Mujer,discapacidad,16:02,512.43,0,16:09,519.11,Finalizado,Si,PTA
+249,54,45-64,Mujer,Ninguno,07:34,4.78,36.98,08:18,48.67,Finalizado,Si,PTA
+250,63,45-64,Mujer,Ninguno,11:29,239.63,16.25,11:58,268.29,Finalizado,Si,MT
+251,55,45-64,Mujer,Ninguno,14:22,412.44,31.26,15:00,450.43,Finalizado,Si,AJV
+252,47,45-64,Hombre,Ninguno,13:32,362.5,10.17,15:08,458.42,Finalizado,Si,AJV
+253,57,45-64,Mujer,Ninguno,10:22,172.27,10.89,10:42,192.67,Finalizado,Si,AJV
+254,58,45-64,Hombre,Ninguno,15:31,481.94,0,15:35,485.01,Finalizado,Si,AJV
+255,47,45-64,Mujer,Ninguno,17:25,595.64,0,17:29,599.39,Finalizado,Si,PTA
+256,64,45-64,Mujer,Ninguno,09:16,106.48,0.56,09:24,114.25,Finalizado,Si,PTA
+257,60,45-64,Hombre,Ninguno,12:21,291.26,5.76,12:36,306.7,Finalizado,Si,AJV
+258,46,45-64,Mujer,Ninguno,10:47,197.26,12.21,11:08,218.09,Finalizado,Si,PTA
+259,47,45-64,Hombre,Ninguno,07:46,16.69,35.58,08:28,58.94,Finalizado,Si,AJV
+260,45,45-64,Hombre,Ninguno,10:45,195.67,12.05,11:05,215.68,Finalizado,Si,PTA
+261,63,45-64,Hombre,Ninguno,10:33,183.33,7.92,10:49,199.15,Finalizado,Si,AJV
+262,56,45-64,Hombre,Ninguno,11:57,267.26,15.94,12:22,292.24,Finalizado,Si,PTA
+263,62,45-64,Hombre,Ninguno,11:31,241.77,19.39,12:01,271.22,Finalizado,Si,PTA
+264,61,45-64,Mujer,Ninguno,09:48,138.5,0,10:00,150.71,Finalizado,Si,AJV
+265,55,45-64,Mujer,Ninguno,10:51,201.35,15.95,11:17,227.13,Finalizado,Si,PTA
+266,59,45-64,Hombre,Ninguno,07:48,18.39,34.61,08:23,53,Abandonó por estrés,No,
+267,52,45-64,Hombre,Ninguno,16:25,535.66,0,16:30,540.28,Finalizado,Si,AJV
+268,52,45-64,Mujer,Ninguno,14:17,407.84,32.36,14:57,447.55,Finalizado,Si,PTA
+269,53,45-64,Mujer,Ninguno,08:30,60.9,14.37,08:53,83.99,Finalizado,Si,FN
+270,61,45-64,Hombre,discapacidad,11:37,247.38,0.8,11:45,255.95,Finalizado,Si,PTA
+271,52,45-64,Mujer,Ninguno,16:54,564.19,0,16:57,567.91,Finalizado,Si,AJV
+272,48,45-64,Hombre,Ninguno,17:50,620.81,0,17:55,625.87,Finalizado,Si,MT
+273,50,45-64,Mujer,Ninguno,09:38,128.06,0,09:43,133.4,Finalizado,Si,FN
+274,59,45-64,Mujer,Ninguno,11:14,224.58,19.11,11:40,250.25,Finalizado,Si,PTA
+275,45,45-64,Hombre,Ninguno,11:10,220.55,21.6,11:37,247.42,Finalizado,Si,PTA
+276,52,45-64,Hombre,Ninguno,11:03,213.33,14.43,11:27,237.81,Finalizado,Si,PTA
+277,49,45-64,Hombre,Ninguno,14:42,432.69,15.6,15:07,457.59,Finalizado,Si,PTA
+278,55,45-64,Mujer,Ninguno,11:21,231.55,14.22,11:45,255.15,Finalizado,Si,AJV
+279,61,45-64,Mujer,Ninguno,15:19,469.32,0.17,15:26,476.44,Finalizado,Si,PTA
+280,51,45-64,Hombre,Ninguno,10:37,187.23,12.74,10:58,208.6,Finalizado,Si,MT
+281,45,45-64,Hombre,discapacidad,17:12,582.78,0,17:20,590.9,Finalizado,Si,AJV
+282,53,45-64,Mujer,Ninguno,12:01,271.55,14.94,12:24,294.17,Finalizado,Si,AJV
+283,64,45-64,Hombre,Ninguno,17:23,593.27,0,17:30,600.68,Finalizado,Si,PTA
+284,55,45-64,Hombre,Ninguno,13:23,353.13,0,13:31,361.46,Finalizado,Si,PTA
+285,47,45-64,Mujer,Ninguno,16:48,558.88,0,16:54,564.08,Finalizado,Si,AJV
+286,57,45-64,Mujer,Ninguno,12:46,316.63,0,12:49,319.12,Finalizado,Si,PTA
+287,50,45-64,Hombre,Ninguno,12:34,304.81,2.82,12:46,316.67,Finalizado,Si,AJV
+288,57,45-64,Mujer,Ninguno,11:03,213.65,17.41,11:33,243.87,Finalizado,Si,AJV
+289,48,45-64,Mujer,Ninguno,14:09,399.14,0,15:36,486.49,Finalizado,Si,PTA
+290,48,45-64,Mujer,Ninguno,17:02,572.77,0,17:07,577.77,Finalizado,Si,PTA
+291,48,45-64,Mujer,Ninguno,11:48,258.45,16.75,12:10,280.83,Finalizado,Si,PTA
+292,63,45-64,Mujer,Ninguno,17:30,600.26,0,17:37,607.37,Finalizado,Si,MT
+293,54,45-64,Hombre,Ninguno,13:29,359.26,22.04,15:00,450.46,Finalizado,Si,PTA
+294,59,45-64,Mujer,discapacidad,14:29,419.3,14.38,14:49,439.98,Finalizado,Si,PTA
+295,48,45-64,Mujer,Ninguno,15:20,470.9,0,15:26,476.77,Finalizado,Si,MT
+296,51,45-64,Mujer,Ninguno,08:22,52.98,13.51,08:45,75.16,Finalizado,Si,PTA
+297,50,45-64,Hombre,Ninguno,10:16,166.17,10.09,10:36,186.1,Finalizado,Si,PTA
+298,50,45-64,Hombre,Ninguno,07:36,6.41,35.7,08:21,51.29,Finalizado,Si,FN
+299,55,45-64,Hombre,Ninguno,11:53,263.96,17.1,12:18,288.13,Finalizado,Si,PTA
+300,57,45-64,Mujer,Ninguno,09:50,140.59,0,09:55,145.72,Finalizado,Si,AJV
+301,55,45-64,Hombre,Ninguno,12:38,308.19,0.09,12:49,319.02,Finalizado,Si,MT
+302,54,45-64,Mujer,Ninguno,11:29,239.39,15.96,11:55,265.16,Finalizado,Si,PTA
+303,55,45-64,Mujer,Ninguno,10:12,162.68,8.02,10:30,180.23,Finalizado,Si,AJV
+304,45,45-64,Mujer,Ninguno,10:50,200.27,14.84,11:16,226.74,Finalizado,Si,PTA
+305,56,45-64,Hombre,Ninguno,15:22,472.02,0,15:32,482.36,Finalizado,Si,PTA
+306,64,45-64,Mujer,Ninguno,10:20,170.61,10.57,10:39,189.41,Finalizado,Si,MT
+307,56,45-64,Hombre,Ninguno,08:52,82.14,7.86,09:00,90,Abandonó por estrés,No,
+308,61,45-64,Mujer,Ninguno,17:53,623.75,0,17:59,629.28,Finalizado,Si,PTA
+309,58,45-64,Mujer,Ninguno,08:19,50.0,15.83,08:46,76.45,Finalizado,Si,MT
+310,45,45-64,Hombre,Ninguno,15:03,453.35,4.15,15:17,467.46,Finalizado,Si,PTA
+311,57,45-64,Hombre,Ninguno,10:52,202.85,20.47,11:21,231.01,Finalizado,Si,MT
+312,51,45-64,Hombre,Ninguno,09:54,144.38,0,10:00,150.65,Finalizado,Si,PTA
+313,48,45-64,Mujer,discapacidad,09:02,92.59,0.79,09:12,102.31,Finalizado,Si,PTA
+314,50,45-64,Mujer,Ninguno,17:27,597.35,0,17:31,601.91,Finalizado,Si,AJV
+315,61,45-64,Hombre,Ninguno,16:11,521.73,0,16:18,528.3,Finalizado,Si,MT
+316,48,45-64,Mujer,Ninguno,17:13,583.99,0,17:16,586.89,Finalizado,Si,MT
+317,62,45-64,Hombre,Ninguno,11:53,263.52,16.29,12:16,286.33,Finalizado,Si,MT
+318,64,45-64,Mujer,Ninguno,09:36,126.15,0,09:41,131.43,Finalizado,Si,MT
+319,56,45-64,Hombre,Ninguno,17:45,615.84,0,17:51,621.69,Finalizado,Si,MT
+320,54,45-64,Mujer,Ninguno,13:43,373.05,0,13:45,375.47,Finalizado,Si,AJV
+321,48,45-64,Hombre,Ninguno,13:47,377.49,0,13:53,383.88,Finalizado,Si,PTA
+322,58,45-64,Hombre,Ninguno,11:48,258.85,17.56,12:12,282.26,Finalizado,Si,AJV
+323,55,45-64,Hombre,Ninguno,10:30,180.97,5.79,10:44,194.96,Finalizado,Si,MT
+324,52,45-64,Mujer,Ninguno,10:09,159.84,1.61,10:20,170.37,Finalizado,Si,FN
+325,59,45-64,Hombre,Ninguno,10:33,183.14,6.81,10:45,195.78,Finalizado,Si,MT
+326,51,45-64,Hombre,Ninguno,09:48,138.45,0,09:54,144.45,Finalizado,Si,MT
+327,46,45-64,Mujer,Ninguno,07:56,26.4,29.81,08:36,66.53,Finalizado,Si,FN
+328,49,45-64,Hombre,Ninguno,14:10,400.02,35.16,14:54,444.37,Finalizado,Si,AJV
+329,51,45-64,Hombre,discapacidad,16:05,515.89,0,16:12,522.29,Finalizado,Si,PTA
+330,58,45-64,Mujer,Ninguno,11:51,261.95,16.63,12:16,286.53,Finalizado,Si,PTA
+331,46,45-64,Mujer,Ninguno,09:00,90.44,1.53,09:07,97.63,Finalizado,Si,PTA
+332,60,45-64,Mujer,Ninguno,15:48,498.4,0,15:52,502.66,Finalizado,Si,AJV
+333,61,45-64,Hombre,Ninguno,08:29,59.79,14.71,08:51,81.31,Finalizado,Si,AJV
+334,50,45-64,Hombre,Ninguno,12:48,318.42,0,12:53,323.58,Finalizado,Si,PTA
+335,54,45-64,Mujer,Ninguno,10:50,200.99,14.83,11:16,226.35,Finalizado,Si,PTA
+336,55,45-64,Hombre,Ninguno,16:01,512.0,0,16:06,516.28,Finalizado,Si,FN
+337,52,45-64,Mujer,Ninguno,15:41,491.3,0,15:48,498.88,Finalizado,Si,AJV
+338,47,45-64,Hombre,Ninguno,10:32,182.91,7.03,10:52,202.28,Finalizado,Si,PTA
+339,53,45-64,Hombre,Ninguno,07:52,22.55,30.52,08:29,59.15,Finalizado,Si,PTA
+340,51,45-64,Mujer,Ninguno,10:42,192.86,8.59,10:59,209.97,Finalizado,Si,AJV
+341,49,45-64,Mujer,Ninguno,15:00,450.35,6.43,15:16,466.35,Finalizado,Si,PTA
+342,58,45-64,Mujer,Ninguno,08:51,81.73,9.55,09:06,96.76,Finalizado,Si,FN
+343,54,45-64,Hombre,Ninguno,11:12,222.11,20.69,11:39,249.73,Finalizado,Si,PTA
+344,55,45-64,Mujer,Ninguno,12:28,298.12,3.55,12:41,311.72,Finalizado,Si,AJV
+345,52,45-64,Hombre,Ninguno,07:58,28.5,27.74,08:35,65.45,Finalizado,Si,PTA
+346,54,45-64,Hombre,Ninguno,09:05,95.79,5.91,09:16,106.78,Finalizado,Si,MT
+347,56,45-64,Hombre,Ninguno,13:14,344.63,0,14:44,434.66,Finalizado,Si,MT
+348,56,45-64,Hombre,Ninguno,08:32,62.51,15.85,08:55,85.78,Finalizado,Si,AJV
+349,61,45-64,Hombre,Ninguno,14:10,400.88,34.63,14:55,445.32,Finalizado,Si,MT
+350,50,45-64,Mujer,Ninguno,15:07,457.77,1.8,15:20,470.06,Finalizado,Si,AJV
+351,58,45-64,Hombre,Ninguno,14:58,448.3,7.31,15:14,464.37,Finalizado,Si,MT
+352,54,45-64,Hombre,Ninguno,12:16,286.13,7.14,12:32,302.45,Finalizado,Si,PTA
+353,56,45-64,Mujer,Ninguno,11:44,254.13,13.95,12:04,274.23,Finalizado,Si,MT
+354,46,45-64,Hombre,Ninguno,15:50,500.95,0,15:57,507.71,Finalizado,Si,MT
+355,47,45-64,Hombre,Ninguno,10:06,156.91,3.95,10:19,169.35,Finalizado,Si,AJV
+356,62,45-64,Mujer,Ninguno,10:26,176.36,9.46,10:40,190.6,Finalizado,Si,PTA
+357,63,45-64,Mujer,Ninguno,11:04,214.53,16.63,11:31,241.69,Finalizado,Si,PTA
+358,59,45-64,Hombre,discapacidad,11:55,265.14,0.35,12:02,272.0,Finalizado,Si,PTA
+359,58,45-64,Hombre,Ninguno,08:25,55.33,12.02,08:51,81.05,Finalizado,Si,AJV
+360,53,45-64,Mujer,Ninguno,10:11,161.57,6.21,10:25,175.28,Finalizado,Si,PTA
+361,59,45-64,Mujer,Ninguno,13:11,341.48,40.96,14:48,438.35,Finalizado,Si,PTA
+362,59,45-64,Hombre,Ninguno,10:57,207.85,18.47,11:23,233.42,Finalizado,Si,PTA
+363,47,45-64,Mujer,Ninguno,10:46,196.39,12.14,11:13,223.79,Finalizado,Si,AJV
+364,62,45-64,Hombre,Ninguno,07:32,2.05,38.99,08:13,43.55,Finalizado,Si,AJV
+365,53,45-64,Mujer,Ninguno,11:42,252.59,15.43,12:07,277.07,Finalizado,Si,AJV
+366,48,45-64,Mujer,Ninguno,10:03,153.35,4.24,10:18,168.56,Finalizado,Si,PTA
+367,64,45-64,Hombre,Ninguno,09:54,144.04,0,09:59,149.07,Finalizado,Si,MT
+368,49,45-64,Mujer,discapacidad,07:45,15.82,32.3,08:22,52.94,Finalizado,Si,MT
+369,52,45-64,Hombre,Ninguno,10:11,161.65,7.08,10:23,173.53,Finalizado,Si,PTA
+370,62,45-64,Hombre,Ninguno,11:22,232.62,16.42,11:50,260.22,Finalizado,Si,AJV
+371,67,65+,Hombre,adulto mayor,17:48,618.58,0,17:53,624.0,Finalizado,Si,PTA
+372,72,65+,Hombre,adulto mayor,09:41,131.68,0,09:47,137.85,Finalizado,Si,AJV
+373,82,65+,Mujer,adulto mayor,13:43,373.16,0,13:51,381.02,Finalizado,Si,PTA
+374,75,65+,Mujer,adulto mayor,13:00,330.94,3.78,13:10,340.43,Finalizado,Si,MT
+375,75,65+,Mujer,adulto mayor,15:10,460.68,2.84,15:20,470.76,Finalizado,Si,PTA
+376,80,65+,Mujer,adulto mayor,10:19,169.21,0.2,10:26,176.86,Finalizado,Si,FN
+377,72,65+,Hombre,adulto mayor,08:58,88.97,2.31,09:10,100.26,Finalizado,Si,PTA
+378,86,65+,Mujer,adulto mayor,10:00,150.0,0.11,10:10,160.87,Finalizado,Si,PTA
+379,84,65+,Mujer,adulto mayor,12:51,321.55,0,12:56,326.22,Finalizado,Si,AJV
+380,72,65+,Mujer,adulto mayor,11:43,253.14,0.88,11:56,266.0,Finalizado,Si,PTA
+381,78,65+,Hombre,adulto mayor,09:15,105.03,0,09:23,113.11,Finalizado,Si,AJV
+382,88,65+,Hombre,adulto mayor,09:56,146.55,0,10:08,158.52,Finalizado,Si,PTA
+383,80,65+,Hombre,adulto mayor,10:34,184.46,7.74,10:50,200.07,Finalizado,Si,FN
+384,80,65+,Hombre,adulto mayor,15:30,480.27,0,15:34,484.19,Finalizado,Si,AJV
+385,67,65+,Mujer,adulto mayor,15:36,486.96,0,15:41,491.91,Finalizado,Si,MT
+386,75,65+,Hombre,adulto mayor,15:52,502.83,0,15:59,509.57,Finalizado,Si,FN
+387,86,65+,Hombre,adulto mayor,15:57,507.16,0,16:02,512.9,Finalizado,Si,PTA
+388,79,65+,Hombre,adulto mayor,08:23,53.74,0.88,08:31,61.3,Finalizado,Si,PTA
+389,83,65+,Mujer,adulto mayor,11:33,243.77,0.09,11:43,253.71,Finalizado,Si,PTA
+390,76,65+,Mujer,adulto mayor,16:27,537.76,0,16:34,544.17,Finalizado,Si,MT
+391,78,65+,Mujer,adulto mayor,07:36,6.15,33.96,08:19,49.69,Finalizado,Si,MT
+392,68,65+,Hombre,adulto mayor,07:43,13.18,34.52,08:26,56.01,Finalizado,Si,PTA
+393,72,65+,Mujer,adulto mayor,11:23,233.85,5.54,11:31,241.83,Enviado a la casilla contigua,No,
+394,71,65+,Mujer,adulto mayor,14:38,428.25,6.23,14:54,444.53,Finalizado,Si,PTA
+395,71,65+,Hombre,adulto mayor,08:10,40.52,8.21,08:26,56.99,Finalizado,Si,AJV
+396,90,65+,Mujer,adulto mayor,10:41,191.8,1.91,10:55,205.1,Finalizado,Si,MT
+397,78,65+,Mujer,adulto mayor,07:39,9.23,34.09,08:23,53.21,Finalizado,Si,PTA
+398,72,65+,Mujer,adulto mayor,11:10,220.84,2.07,11:22,232.09,Finalizado,Si,PTA
+399,67,65+,Mujer,adulto mayor,15:41,491.81,0,15:55,505.09,Finalizado,Si,MT
+400,83,65+,Mujer,adulto mayor,11:43,253.55,0.72,11:56,266.55,Finalizado,Si,AJV
+401,77,65+,Hombre,adulto mayor,14:29,419.09,14.59,14:50,440.42,Finalizado,Si,PTA
+402,88,65+,Mujer,adulto mayor,08:30,60.02,13.44,08:57,87.95,Finalizado,Si,PTA
+403,74,65+,Mujer,adulto mayor,13:34,364.24,0,13:34,364.24,Desistió (lluvia),No,
+404,70,65+,Hombre,adulto mayor,13:20,350.67,0,13:20,350.67,Desistió (lluvia),No,
+405,67,65+,Mujer,adulto mayor,11:00,210.53,2.34,11:15,225.28,Finalizado,Si,AJV
+406,79,65+,Hombre,adulto mayor,11:55,265.15,0.43,12:02,272.26,Finalizado,Si,PTA
+407,74,65+,Mujer,adulto mayor,10:13,163.99,1.84,10:22,172.09,Finalizado,Si,PTA
+408,82,65+,Mujer,adulto mayor,11:08,218.31,4.04,11:18,228.02,Finalizado,Si,AJV
+409,73,65+,Hombre,adulto mayor,08:28,58.44,14.58,08:53,83.93,Finalizado,Si,AJV
+410,68,65+,Hombre,adulto mayor,12:26,296.75,0.21,12:38,308.26,Finalizado,Si,AJV
+411,78,65+,Hombre,adulto mayor,15:18,468.26,0.91,15:29,479.73,Finalizado,Si,FN
+412,67,65+,Hombre,adulto mayor,09:22,112.59,0,09:29,119.43,Finalizado,Si,FN
+413,65,65+,Hombre,adulto mayor,09:54,144.63,0.16,10:01,151.71,Finalizado,Si,AJV
+414,65,65+,Hombre,adulto mayor,07:34,4.66,35.44,08:18,48.28,Finalizado,Si,PTA
+415,70,65+,Mujer,adulto mayor,10:33,183.81,1.89,10:50,200.79,Finalizado,Si,PTA
+416,79,65+,Mujer,adulto mayor,12:00,270.04,1.2,12:09,279.01,Finalizado,Si,AJV
+417,72,65+,Mujer,adulto mayor,17:36,606.98,0,17:42,612.57,Finalizado,Si,AJV
+418,74,65+,Hombre,adulto mayor,12:00,270.74,0.67,12:09,279.0,Finalizado,Si,MT
+419,76,65+,Mujer,adulto mayor,15:21,471.67,0,15:27,477.63,Finalizado,Si,FN
+420,70,65+,Hombre,adulto mayor,14:14,404.65,29.03,14:52,442.35,Finalizado,Si,MT
+421,88,65+,Hombre,adulto mayor,13:46,376.48,0,13:50,380.06,Finalizado,Si,AJV
+422,80,65+,Hombre,adulto mayor,10:44,194.91,0.18,10:54,204.72,Finalizado,Si,FN
+423,86,65+,Hombre,adulto mayor,08:55,85.89,0.09,09:03,93.98,Finalizado,Si,MT
+424,74,65+,Mujer,adulto mayor,10:19,169.92,0.77,10:32,182.8,Finalizado,Si,AJV
