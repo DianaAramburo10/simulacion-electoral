@@ -1516,7 +1516,8 @@ class ModeloElectoral(mesa.Model):
                 "Hora_salida",
                 "Salida_min",
                 "Estado_final",
-                "Voto"
+                "Voto",
+                "Partido_presidencia"
             ])
 
             for votante in self.votantes:
@@ -1530,7 +1531,7 @@ class ModeloElectoral(mesa.Model):
                     grupo = "45-64"
                 else:
                     grupo = "65+"
-
+                
                 escritor.writerow([
                     votante.id,
                     votante.edad,
@@ -1545,8 +1546,11 @@ class ModeloElectoral(mesa.Model):
                     round(votante.salida, 2)
                     if votante.salida is not None else None,
                     votante.estado,
-                    "Si" if votante.ya_voto else "No"
+                    "Si" if votante.ya_voto else "No",
+                    votante.boletas["Presidencia"][0]
+                    if votante.ya_voto and votante.boletas else ""
                 ])
+
 
         
         # Guardar la duración de las etapas electorales
