@@ -10,6 +10,17 @@ from mesa.datacollection import DataCollector
 import argparse
 NUM_VERIFICADORES = 3
 NUM_MAMPARAS = 3
+
+# Datos históricos del INE
+# Elecciones del 2 de junio de 2024
+# Jalisco, San Pedro Tlaquepaque
+# Distrito federal 16, sección 2524, casilla Contigua 4
+LISTA_NOMINAL_INE = 694
+VOTOS_EMITIDOS_INE = 397
+
+PARTICIPACION_INE = VOTOS_EMITIDOS_INE / LISTA_NOMINAL_INE
+ABSTENCION_INE = 1 - PARTICIPACION_INE
+
 INICIO = datetime(2024, 6, 2, 7, 30)
 T_APERTURA = 30
 T_CIERRE = 630
@@ -29,6 +40,10 @@ COALICION = ('PTA', 'FN')
 ELECCIONES = ['Presidencia', 'Senaduría', 'Diputación federal', 'Gubernatura', 'Diputación local', 'Ayuntamiento']
 PROPORCIONES = {'Presidencia': {'PTA': 0.38, 'MT': 0.22, 'AJV': 0.28, 'FN': 0.12}, 'Senaduría': {'PTA': 0.3, 'MT': 0.33, 'AJV': 0.25, 'FN': 0.12}, 'Diputación federal': {'PTA': 0.31, 'MT': 0.31, 'AJV': 0.26, 'FN': 0.12}, 'Gubernatura': {'PTA': 0.28, 'MT': 0.4, 'AJV': 0.18, 'FN': 0.14}, 'Diputación local': {'PTA': 0.29, 'MT': 0.37, 'AJV': 0.22, 'FN': 0.12}, 'Ayuntamiento': {'PTA': 0.27, 'MT': 0.41, 'AJV': 0.2, 'FN': 0.12}}
 TIPOS_MARCA = {'normal': 0.935, 'dibujo_claro': 0.015, 'no_registrado': 0.005, 'blanco': 0.015, 'varias_marcas': 0.025, 'dibujo_ambiguo': 0.005}
+# Distribución demográfica y probabilidades de salir a votar.
+# Estos valores son supuestos del modelo, ya que no se dispone
+# de datos oficiales por edad específicos de la casilla C04.
+# La participación final se compara con el 57.20% histórico.
 GRUPOS_EDAD = {'18-29': (18, 29, 0.27, 0.52), '30-44': (30, 44, 0.3, 0.6), '45-64': (45, 64, 0.3, 0.7), '65+': (65, 90, 0.13, 0.62)}
 PERFIL_HORARIO = {8: 9, 9: 13, 10: 15, 11: 14, 12: 11, 13: 8, 14: 7, 15: 7, 16: 8, 17: 8}
 
@@ -231,7 +246,12 @@ class Casilla:
 
     def __init__(self):
         self.instalada = False
+        # Registro de tiempos de las etapas electorales
+        self.inicio_instalacion = None
+        self.fin_instalacion = None
         self.apertura = None
+        self.hora_cierre = None
+        self.inicio_prep = None
         self.pausada_hasta = 0
         self.suspendida_hasta = 0
         self.suspendida = False
@@ -247,6 +267,11 @@ class Casilla:
         self.urna = {eleccion: [] for eleccion in ELECCIONES}
         self.inicio_escrutinio = None
         self.fin_escrutinio = None
+        # Registro de la etapa del acta
+        self.inicio_acta = None
+        self.fin_acta = None
+        self.acta = None
+        # Registro de la etapa del PREP
         self.hora_prep = None
         self.estado_prep = 'Pendiente'
         self.resultados = {}
@@ -262,7 +287,8 @@ class Casilla:
 class ModeloElectoral(mesa.Model):
 
     def __init__(self, modo='demo', seed=3, n_demo=80,
-             lista_nominal=690, intervalo_llegadas=2.5,
+             lista_nominal=LISTA_NOMINAL_INE,
+             intervalo_llegadas=2.5,
              num_mamparas=NUM_MAMPARAS,
              eventos_externos=True):
 
@@ -430,14 +456,55 @@ class ModeloElectoral(mesa.Model):
             print(f'{self.hora(t)} | {texto}')
 
 
+    
     def enviar(self, t, emisor, receptor, performativa, contenido):
-        # mensaje tipo FIPA; el receptor decide la respuesta en su método recibir
-        self.mensajes.append((round(t, 2), self.hora(t), emisor.nombre, receptor.nombre, performativa, contenido))
+        self.mensajes.append(
+            (round(t, 2), self.hora(t), emisor.nombre,
+             receptor.nombre, performativa, contenido)
+        )
+
+        self.mensaje_unity(
+            t, emisor, receptor, performativa, contenido
+        )
+
         respuesta = receptor.recibir(performativa, contenido)
+
         if respuesta is None:
             return None
-        self.mensajes.append((round(t, 2), self.hora(t), receptor.nombre, emisor.nombre, *respuesta))
+
+        self.mensajes.append(
+            (round(t, 2), self.hora(t), receptor.nombre,
+             emisor.nombre, *respuesta)
+        )
+
+        self.mensaje_unity(t, receptor, emisor, *respuesta)
+
         return respuesta[1]
+
+    def mensaje_unity(self, t, emisor, receptor, performativa, contenido):
+        votante = (
+            emisor if isinstance(emisor, Votante)
+            else receptor if isinstance(receptor, Votante)
+            else None
+        )
+
+        self.eventos_unity.append({
+            't_min': round(t, 2),
+            'hora': self.hora(t),
+            'tipo': 'Mensaje',
+            'votante': votante.id if votante else None,
+            'estado': votante.estado if votante else None,
+            'edad': votante.edad if votante else None,
+            'genero': votante.genero if votante else None,
+            'prioritario': votante.prioritario if votante else None,
+            'motivo_prioridad': votante.motivo_prioridad if votante else None,
+            'recurso': None,
+            'texto': f'{emisor.nombre} -> {receptor.nombre}: {contenido}',
+            'emisor': emisor.nombre,
+            'receptor': receptor.nombre,
+            'performativa': performativa,
+            'contenido': contenido
+        })
 
     def tiempo_disponible(self, t):
         return max(t, self.casilla.pausada_hasta, self.casilla.suspendida_hasta)
@@ -461,9 +528,11 @@ class ModeloElectoral(mesa.Model):
         self.mampara(t)
 
     def instalacion(self, t):
+        self.casilla.inicio_instalacion = t
         suplentes = sum((self.random.random() < 0.9 for _ in range(3)))
         faltantes = 0
         roles = self.personal_mesa + [Funcionario(self, f'Escrutador {i}') for i in range(1, 4)]
+        self.funcionarios_casilla = roles
         for funcionario in roles:
             if self.random.random() < P_FUNCIONARIO_FALTA:
                 faltantes += 1
@@ -484,6 +553,7 @@ class ModeloElectoral(mesa.Model):
         self.nuevo_evento(self.casilla.apertura, 'Apertura')
 
     def apertura(self, t):
+        self.casilla.fin_instalacion = t
         for funcionario in self.personal_mesa:
             if funcionario.presente:
                 continue
@@ -722,7 +792,12 @@ class ModeloElectoral(mesa.Model):
             break
 
     def revisar_clima(self, t, forzada=False):
-        if self.casilla.lloviendo or self.casilla.fin_votacion:
+        if (
+            self.casilla.lloviendo
+            or self.casilla.fin_votacion
+            or self.casilla.robada
+            or self.casilla.suspendida_definitiva
+        ):
             return
         h = int(7.5 + t / 60)
         probabilidad = 0.05 if h < 15 else 0.3
@@ -746,7 +821,12 @@ class ModeloElectoral(mesa.Model):
             self.nuevo_evento(t + 60, 'Inundacion')
 
     def inundacion(self, t):
-        if not self.casilla.lloviendo or self.casilla.robada or self.casilla.fin_votacion:
+        if (
+            not self.casilla.lloviendo
+            or self.casilla.robada
+            or self.casilla.fin_votacion
+            or self.casilla.suspendida_definitiva
+        ):
             return
         self.casilla.incidentes['Inundación'] += 1
         duracion = self.triangular(20, 40, 90)
@@ -789,6 +869,8 @@ class ModeloElectoral(mesa.Model):
             self.casilla.fin_votacion = True
             self.casilla.suspendida_definitiva = True
             self.casilla.cerrada = True
+            if self.casilla.hora_cierre is None:
+                self.casilla.hora_cierre = t
             self.casilla.incidentes['Robo exitoso'] += 1
             self.casilla.votos_perdidos += len(self.casilla.urna['Presidencia'])
             self.casilla.urna = {eleccion: [] for eleccion in ELECCIONES}
@@ -941,9 +1023,13 @@ class ModeloElectoral(mesa.Model):
                 'El presidente decide reubicar la casilla dentro del plantel.'
             )
 
+        
         else:
             self.casilla.suspendida_definitiva = True
             self.casilla.cerrada = True
+
+            if self.casilla.hora_cierre is None:
+                self.casilla.hora_cierre = t
 
             self.enviar_a_unity(
                 t,
@@ -951,11 +1037,78 @@ class ModeloElectoral(mesa.Model):
                 'La casilla no puede continuar después del tornado.'
             )
 
+            # Los votantes evacuados ya no podrán regresar
+            for votante in afectados.values():
+                if votante.estado == 'Evacuado (regresará)':
+                    votante.estado = 'Evacuado (no regresará)'
+                    votante.salida = t
 
-    def cierre(self, t):
+            # Esperar a que termine la emergencia
+            tiempo_seguro = max(
+                t + evacuacion,
+                self.casilla.suspendida_hasta,
+                self.casilla.pausada_hasta
+            )
+
+            # Contabilizar los votos que se conservaron
+            self.nuevo_evento(
+                tiempo_seguro,
+                'EscrutinioEmergencia'
+            )
+
+    def escrutinio_emergencia(self, t):
+
+        # Si las urnas fueron robadas, no hay escrutinio
+        if self.casilla.robada:
+            return
+
+        # Evitar realizar el escrutinio dos veces
+        if self.casilla.fin_votacion:
+            return
+
+        # Mantener cerrada la votación
         self.casilla.cerrada = True
-        self.enviar_a_unity(t, 'Cierre', 'Son las 18:00. Se cierra la casilla para nuevas llegadas.')
+        self.casilla.suspendida = False
+
+        votos_conservados = len(
+            self.casilla.urna['Presidencia']
+        )
+
+        self.enviar_a_unity(
+            t,
+            'Escrutinio de emergencia',
+            f'Termina la emergencia. Se inicia el conteo '
+            f'de {votos_conservados} boletas conservadas '
+            f'por elección.'
+        )
+
+        # Ejecutar el escrutinio que ya existe
+        self.escrutinio(t)
+
+    
+    def cierre(self, t):
+
+        # Evitar un segundo cierre si la votación
+        # terminó definitivamente por una emergencia
+        if (
+            self.casilla.robada
+            or self.casilla.suspendida_definitiva
+        ):
+            return
+
+        if self.casilla.hora_cierre is None:
+            self.casilla.hora_cierre = t
+
+        self.casilla.cerrada = True
+
+        self.enviar_a_unity(
+            t,
+            'Cierre',
+            'Son las 18:00. Se cierra la casilla para nuevas llegadas.'
+        )
+
         self.revisar_fin_votacion(t)
+
 
     def revisar_fin_votacion(self, t):
         if (
@@ -1024,11 +1177,114 @@ class ModeloElectoral(mesa.Model):
             tiempo_total += tiempo
         self.nuevo_evento(t + tiempo_total, 'FinEscrutinio')
 
+    
     def fin_escrutinio(self, t):
         self.casilla.fin_escrutinio = t
-        self.enviar_a_unity(t, 'Fin escrutinio', 'Termina el conteo de votos.')
-        self.enviar(t, self.presidente, self.cae, 'inform', 'acta lista')
-        self.nuevo_evento(self.cae.transmitir(t), 'PREP')
+
+        self.enviar_a_unity(
+            t,
+            'Fin escrutinio',
+            'Termina el conteo de votos.'
+        )
+
+        # Comienza la elaboración del acta
+        self.casilla.inicio_acta = t
+
+        self.enviar_a_unity(
+            t,
+            'Acta',
+            'Se llenan y firman las actas de las seis elecciones.'
+        )
+
+        # Duración del llenado y firma de las actas
+        duracion = self.triangular(10, 15, 25)
+
+        self.nuevo_evento(t + duracion, 'ActaFirmada')
+    
+
+    def acta_firmada(self, t):
+        self.casilla.fin_acta = t
+
+        # Funcionarios presentes que firman el acta
+        funcionarios = [
+            {
+                'nombre': funcionario.nombre,
+                'rol': funcionario.rol,
+                'origen': funcionario.origen
+            }
+            for funcionario in self.funcionarios_casilla
+            if funcionario.presente
+        ]
+
+        # Representantes de los partidos políticos
+        representantes = [
+            representante.nombre
+            for representante in self.representantes.values()
+        ]
+
+        # Construcción del acta electoral
+        self.casilla.acta = {
+            'fecha': INICIO.strftime('%Y-%m-%d'),
+
+            'modo': self.MODO,
+            'semilla': self.SEMILLA,
+
+            'inicio_acta': self.hora(
+                self.casilla.inicio_acta
+            ),
+
+            'fin_acta': self.hora(t),
+
+            'duracion_min': round(
+                t - self.casilla.inicio_acta, 2
+            ),
+
+            'resultados': {
+                eleccion: dict(conteo)
+                for eleccion, conteo
+                in self.casilla.resultados.items()
+            },
+
+            'funcionarios_firmantes': funcionarios,
+
+            'representantes_firmantes': representantes,
+
+            'incidentes': dict(
+                self.casilla.incidentes
+            ),
+
+            'votos_perdidos': self.casilla.votos_perdidos,
+
+            'recuentos': self.casilla.recuentos,
+
+            'estado': 'Firmada'
+        }
+
+        # Notificar a Unity
+        self.enviar_a_unity(
+            t,
+            'Acta firmada',
+            'Los funcionarios y representantes firman las actas.'
+        )
+
+        # Entregar el acta al CAE mediante comunicación FIPA
+        self.enviar(
+            t,
+            self.presidente,
+            self.cae,
+            'inform',
+            'acta lista'
+        )
+
+        # Registrar el inicio del traslado al PREP
+        self.casilla.inicio_prep = t
+
+        # Programar la transmisión al PREP
+        self.nuevo_evento(
+            self.cae.transmitir(t),
+            'PREP'
+        )
+
 
     def prep(self, t):
         self.casilla.hora_prep = t
@@ -1119,10 +1375,15 @@ class ModeloElectoral(mesa.Model):
             self.tornado(t)
         elif tipo == 'Cierre':
             self.cierre(t)
+        elif tipo == 'EscrutinioEmergencia':
+            self.escrutinio_emergencia(t)
         elif tipo == 'FinEscrutinio':
             self.fin_escrutinio(t)
+        elif tipo == 'ActaFirmada':
+            self.acta_firmada(t)
         elif tipo == 'PREP':
             self.prep(t)
+
         if t >= T_CIERRE or self.casilla.suspendida_definitiva:
             self.revisar_fin_votacion(t)
 
@@ -1140,6 +1401,29 @@ class ModeloElectoral(mesa.Model):
 
 
     def exportar_resultados_graficas(self):
+        # Exportar el acta electoral
+        if self.casilla.acta is not None:
+            acta_exportada = self.casilla.acta
+        else:
+            acta_exportada = {
+                'estado': 'No generada',
+                'estado_prep': self.casilla.estado_prep,
+                'incidentes': dict(self.casilla.incidentes),
+                'votos_perdidos': self.casilla.votos_perdidos
+            }
+
+        with open(
+            "acta.json",
+            "w",
+            encoding="utf-8"
+        ) as archivo:
+            json.dump(
+                acta_exportada,
+                archivo,
+                ensure_ascii=False,
+                indent=4
+            )
+
         # Guardar los resultados de las seis elecciones
         with open(
             "resultados_elecciones.csv",
@@ -1209,6 +1493,199 @@ class ModeloElectoral(mesa.Model):
             escritor.writerow(["t_min", "Hora", "Emisor", "Receptor", "Performativa", "Contenido"])
             escritor.writerows(self.mensajes)
 
+        
+        # Guardar información individual de los votantes
+        with open(
+            "votantes.csv",
+            "w",
+            newline="",
+            encoding="utf-8-sig"
+        ) as archivo:
+
+            escritor = csv.writer(archivo)
+
+            escritor.writerow([
+                "ID",
+                "Edad",
+                "Grupo_edad",
+                "Genero",
+                "Motivo_prioridad",
+                "Hora_llegada",
+                "Llegada_min",
+                "Espera_min",
+                "Hora_salida",
+                "Salida_min",
+                "Estado_final",
+                "Voto"
+            ])
+
+            for votante in self.votantes:
+
+                # Clasificar por grupo de edad
+                if votante.edad <= 29:
+                    grupo = "18-29"
+                elif votante.edad <= 44:
+                    grupo = "30-44"
+                elif votante.edad <= 64:
+                    grupo = "45-64"
+                else:
+                    grupo = "65+"
+
+                escritor.writerow([
+                    votante.id,
+                    votante.edad,
+                    grupo,
+                    votante.genero,
+                    votante.motivo_prioridad or "Ninguno",
+                    self.hora(votante.llegada),
+                    round(votante.llegada, 2)
+                    if votante.llegada is not None else None,
+                    round(votante.espera, 2),
+                    self.hora(votante.salida),
+                    round(votante.salida, 2)
+                    if votante.salida is not None else None,
+                    votante.estado,
+                    "Si" if votante.ya_voto else "No"
+                ])
+
+        
+        # Guardar la duración de las etapas electorales
+        etapas = [
+            (
+                "Instalacion",
+                self.casilla.inicio_instalacion,
+                self.casilla.fin_instalacion
+            ),
+            (
+                "Votacion",
+                self.casilla.apertura,
+                self.casilla.hora_cierre
+            ),
+            (
+                "Escrutinio",
+                self.casilla.inicio_escrutinio,
+                self.casilla.fin_escrutinio
+            ),
+            (
+                "Acta",
+                self.casilla.inicio_acta,
+                self.casilla.fin_acta
+            ),
+            (
+                "PREP",
+                self.casilla.inicio_prep,
+                self.casilla.hora_prep
+            )
+        ]
+
+        with open(
+            "etapas.csv",
+            "w",
+            newline="",
+            encoding="utf-8-sig"
+        ) as archivo:
+
+            escritor = csv.writer(archivo)
+
+            escritor.writerow([
+                "Etapa",
+                "Hora_inicio",
+                "Hora_fin",
+                "Inicio_min",
+                "Fin_min",
+                "Duracion_min",
+                "Estado"
+            ])
+
+            for nombre, inicio, fin in etapas:
+
+                if inicio is not None and fin is not None:
+                    duracion = round(fin - inicio, 2)
+                    estado = "Completada"
+
+                elif inicio is not None:
+                    duracion = None
+                    estado = "Incompleta"
+
+                else:
+                    duracion = None
+                    estado = "No iniciada"
+
+                escritor.writerow([
+                    nombre,
+                    self.hora(inicio),
+                    self.hora(fin),
+                    round(inicio, 2)
+                    if inicio is not None else None,
+                    round(fin, 2)
+                    if fin is not None else None,
+                    duracion,
+                    estado
+                ])
+
+        # Comparación con la referencia histórica del INE
+        if self.MODO == 'jornada':
+
+            total_votaron = sum(
+                v.ya_voto for v in self.votantes
+            )
+
+            participacion_simulada = (
+                total_votaron / self.LISTA_NOMINAL
+            )
+
+            with open(
+                "comparacion_ine.csv",
+                "w",
+                newline="",
+                encoding="utf-8-sig"
+            ) as archivo:
+
+                escritor = csv.writer(archivo)
+
+                escritor.writerow([
+                    "Indicador",
+                    "INE",
+                    "Simulacion",
+                    "Diferencia"
+                ])
+
+                escritor.writerow([
+                    "Lista nominal",
+                    LISTA_NOMINAL_INE,
+                    self.LISTA_NOMINAL,
+                    self.LISTA_NOMINAL - LISTA_NOMINAL_INE
+                ])
+
+                escritor.writerow([
+                    "Ciudadanos que votaron",
+                    VOTOS_EMITIDOS_INE,
+                    total_votaron,
+                    total_votaron - VOTOS_EMITIDOS_INE
+                ])
+
+                escritor.writerow([
+                    "Participacion (%)",
+                    round(PARTICIPACION_INE * 100, 2),
+                    round(participacion_simulada * 100, 2),
+                    round(
+                        (participacion_simulada - PARTICIPACION_INE)
+                        * 100, 2
+                    )
+                ])
+
+                escritor.writerow([
+                    "Abstencion (%)",
+                    round(ABSTENCION_INE * 100, 2),
+                    round((1 - participacion_simulada) * 100, 2),
+                    round(
+                        (1 - participacion_simulada - ABSTENCION_INE)
+                        * 100, 2
+                    )
+                ])
+
+            print("comparacion_ine.csv generado correctamente.")
+
         print("Archivos para gráficas exportados correctamente.")
 
 
@@ -1223,7 +1700,62 @@ class ModeloElectoral(mesa.Model):
         print(f'\nCiudadanos que salieron a votar: {len(self.votantes)}')
         print(f'Ciudadanos que votaron: {len(votaron)}')
         if self.MODO == 'jornada':
-            print(f'Participación: {len(votaron) / self.LISTA_NOMINAL:.1%} (lista nominal {self.LISTA_NOMINAL})')
+
+            participacion_simulada = (
+                len(votaron) / self.LISTA_NOMINAL
+            )
+
+            diferencia = (
+                participacion_simulada - PARTICIPACION_INE
+            ) * 100
+
+            print("\nCOMPARACION CON DATOS DEL INE")
+
+            print(
+                f'Lista nominal simulada: '
+                f'{self.LISTA_NOMINAL}'
+            )
+
+            print(
+                f'Lista nominal INE: '
+                f'{LISTA_NOMINAL_INE}'
+            )
+
+            print(
+                f'Votantes simulados que emitieron su voto: '
+                f'{len(votaron)}'
+            )
+
+            print(
+                f'Votos historicos INE: '
+                f'{VOTOS_EMITIDOS_INE}'
+            )
+
+            print(
+                f'Participacion simulada: '
+                f'{participacion_simulada:.2%}'
+            )
+
+            print(
+                f'Participacion historica INE: '
+                f'{PARTICIPACION_INE:.2%}'
+            )
+
+            print(
+                f'Diferencia de participacion: '
+                f'{diferencia:+.2f} puntos porcentuales'
+            )
+
+            print(
+                f'Abstencion simulada: '
+                f'{1 - participacion_simulada:.2%}'
+            )
+
+            print(
+                f'Abstencion historica INE: '
+                f'{ABSTENCION_INE:.2%}'
+            )
+
         print(f'Boletas en urna por elección: {votos_en_urna}')
         print(f'Intentos dobles rechazados: {dobles_rechazados}')
         print(f'Fila más larga: {self.casilla.max_fila}')
@@ -1237,6 +1769,8 @@ class ModeloElectoral(mesa.Model):
         print(f'Apertura: {self.hora(self.casilla.apertura)}')
         print(f'Inicio escrutinio: {self.hora(self.casilla.inicio_escrutinio)}')
         print(f'Fin escrutinio: {self.hora(self.casilla.fin_escrutinio)}')
+        print(f'Inicio acta: {self.hora(self.casilla.inicio_acta)}')
+        print(f'Fin acta: {self.hora(self.casilla.fin_acta)}')
         print(f'Acta al PREP: {self.hora(self.casilla.hora_prep)}')
         print(f'Estado PREP: {self.casilla.estado_prep}')
         print(f'Votos perdidos: {self.casilla.votos_perdidos}')

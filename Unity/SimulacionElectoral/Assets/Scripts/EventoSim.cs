@@ -6,4 +6,5 @@ public class EventoSim
     public string hora, tipo, estado, genero, motivo_prioridad, texto;
     public int votante, edad, recurso, atacantes; // null en el JSON llega como 0
     public bool prioritario;
+    public string emisor, receptor, performativa, contenido;
 }

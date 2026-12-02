@@ -35,6 +35,7 @@ public class InterfazCasilla : MonoBehaviour
 
     void Aplicar(EventoSim e)
     {
+        if (e.tipo == "Mensaje") return;
         if (e.votante == 0)
         {
             avisos.Enqueue(e);
