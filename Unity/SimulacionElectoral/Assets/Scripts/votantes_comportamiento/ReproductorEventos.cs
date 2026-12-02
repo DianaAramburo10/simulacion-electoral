@@ -199,7 +199,12 @@ public class ReproductorEventos : MonoBehaviour
             if (e.tipo == "Mensaje") mensajesPendientes.Add(e);
             else Aplicar(e);
         }
-        foreach (var m in mensajesPendientes) MostrarMensaje(m);
+        // el globo espera en la cola del votante: sale cuando de verdad llegó, no mientras camina
+        foreach (var m in mensajesPendientes)
+        {
+            if (agentes.TryGetValue(m.votante, out var a) && a.gameObject.activeSelf) a.Encolar(() => MostrarMensaje(m));
+            else MostrarMensaje(m);
+        }
         mensajesPendientes.Clear();
 
         if (saltarTiemposMuertos) SaltarSiNoHayNadie();
