@@ -6,6 +6,7 @@ using UnityEngine.AI;
 public class PresidenteMesa : MonoBehaviour
 {
     public float segundosEnLaPelea = 2.5f;
+    public float segundosProtegiendo = 8f;
     public float prisa = 1.6f;
     public string frase = "¡Calma! Respeten la fila";
     public Color colorFrase = new Color(0.9f, 0.5f, 0.1f);
@@ -27,10 +28,10 @@ public class PresidenteMesa : MonoBehaviour
         if (listo)
         {
             desfase = inicio.y - salida.y;
-            Debug.Log($"[Persona 5] El presidente sale de la mesa por {salida}.");
+            Debug.Log($"[Persona 5] {name} sale de la mesa por {salida}.");
         }
         else
-            Debug.LogWarning($"[Persona 5] No hay NavMesh cerca del presidente ({name} en {inicio}): en las peleas solo hablará desde su lugar.");
+            Debug.LogWarning($"[Persona 5] No hay NavMesh cerca de {name} ({inicio}): no podrá levantarse de la mesa.");
     }
 
     bool BuscarSalida(out Vector3 punto)
@@ -69,25 +70,63 @@ public class PresidenteMesa : MonoBehaviour
             GlobosDialogo.Mostrar(transform, Vector3.zero, 2.1f, frase, colorFrase);
             return;
         }
-        StartCoroutine(IrYVolver(pelea));
+        Vector3 destino = pelea + Vector3.forward * 0.9f;
+        StartCoroutine(IrYVolver(destino, pelea, frase, segundosEnLaPelea));
     }
 
-    IEnumerator IrYVolver(Vector3 pelea)
+    public void Proteger(Vector3 lugar, Vector3 mirarHacia, string texto)
+    {
+        if (!listo || Ocupado || !gameObject.activeInHierarchy) return;
+        StartCoroutine(IrYVolver(lugar, mirarHacia, texto, segundosProtegiendo));
+    }
+
+    public void Ausentar()
+    {
+        StopAllCoroutines();
+        Ocupado = false;
+        transform.SetPositionAndRotation(inicio, giro);
+        gameObject.SetActive(false);
+    }
+
+    public void LlegarComoSuplente(Vector3 calle, string texto)
+    {
+        gameObject.SetActive(true);
+        if (!listo)
+        {
+            transform.SetPositionAndRotation(inicio, giro);
+            GlobosDialogo.Mostrar(transform, Vector3.zero, 2.1f, texto, colorFrase);
+            return;
+        }
+        if (NavMesh.SamplePosition(calle, out var h, 3f, NavMesh.AllAreas)) calle = h.position;
+        transform.position = calle + Vector3.up * desfase;
+        StartCoroutine(Llegar(texto));
+    }
+
+    IEnumerator Llegar(string texto)
+    {
+        Ocupado = true;
+        GlobosDialogo.Mostrar(transform, Vector3.zero, 2.1f, texto, colorFrase);
+        var ruta = Ruta(transform.position - Vector3.up * desfase, salida);
+        ruta.Add(inicio);
+        yield return Caminar(ruta);
+        transform.SetPositionAndRotation(inicio, giro);
+        Ocupado = false;
+    }
+
+    IEnumerator IrYVolver(Vector3 destino, Vector3 mirarHacia, string texto, float segundos)
     {
         Ocupado = true;
 
-        Vector3 destino = pelea + Vector3.forward * 0.9f;
         NavMeshHit h;
         if (NavMesh.SamplePosition(destino, out h, 1.5f, NavMesh.AllAreas)) destino = h.position;
-        else if (NavMesh.SamplePosition(pelea, out h, 1.5f, NavMesh.AllAreas)) destino = h.position;
 
         var ida = new List<Vector3> { salida + Vector3.up * desfase };
         ida.AddRange(Ruta(salida, destino));
         yield return Caminar(ida);
 
-        Mirar(pelea);
-        GlobosDialogo.Mostrar(transform, Vector3.zero, 2.1f, frase, colorFrase);
-        yield return new WaitForSeconds(segundosEnLaPelea);
+        Mirar(mirarHacia);
+        if (!string.IsNullOrEmpty(texto)) GlobosDialogo.Mostrar(transform, Vector3.zero, 2.1f, texto, colorFrase);
+        yield return new WaitForSeconds(segundos);
 
         var regreso = Ruta(transform.position - Vector3.up * desfase, salida);
         regreso.Add(inicio);

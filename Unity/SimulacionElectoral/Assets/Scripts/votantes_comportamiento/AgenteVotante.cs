@@ -152,7 +152,12 @@ public class AgenteVotante : MonoBehaviour
 
     public void Tropezar()
     {
-        if (isActiveAndEnabled) StartCoroutine(Inclinarse());
+        if (isActiveAndEnabled) StartCoroutine(Inclinarse(25f, 0.8f));
+    }
+
+    public void Caer()
+    {
+        if (isActiveAndEnabled) StartCoroutine(Inclinarse(80f, 2.5f));
     }
 
     public void Pelear()
@@ -305,18 +310,18 @@ public class AgenteVotante : MonoBehaviour
         if (materialIndicador != null) materialIndicador.color = ColoresEstado.De(nuevo);
     }
 
-    IEnumerator Inclinarse()
+    IEnumerator Inclinarse(float angulo, float espera)
     {
-        quietoHasta = Time.time + 1.6f;
+        quietoHasta = Time.time + espera + 0.8f;
         nav.updateRotation = false;
         Quaternion inicial = transform.rotation;
-        Quaternion caido = inicial * Quaternion.Euler(25f, 0f, 0f);
+        Quaternion caido = inicial * Quaternion.Euler(angulo, 0f, 0f);
         for (float k = 0f; k < 1f; k += Time.deltaTime * 5f)
         {
             transform.rotation = Quaternion.Slerp(inicial, caido, k);
             yield return null;
         }
-        yield return new WaitForSeconds(0.8f);
+        yield return new WaitForSeconds(espera);
         for (float k = 0f; k < 1f; k += Time.deltaTime * 3f)
         {
             transform.rotation = Quaternion.Slerp(caido, inicial, k);
