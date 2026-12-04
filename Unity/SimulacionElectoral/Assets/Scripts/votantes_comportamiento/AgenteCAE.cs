@@ -11,7 +11,7 @@ public class AgenteCAE : MonoBehaviour
     string pendiente;
     Color colorPendiente;
 
-    public static AgenteCAE Crear(ReproductorEventos r, GameObject prefab, Color color, Vector3 inicio)
+    public static AgenteCAE Crear(ReproductorEventos r, GameObject prefab, Color color, Vector3 inicio, string nombre = "CAE")
     {
         NavMeshHit hit;
         if (NavMesh.SamplePosition(inicio, out hit, 2f, NavMesh.AllAreas)) inicio = hit.position;
@@ -31,7 +31,7 @@ public class AgenteCAE : MonoBehaviour
             go.transform.position = inicio + Vector3.up;
             go.GetComponent<Renderer>().material.color = color;
         }
-        go.name = "CAE";
+        go.name = nombre;
 
         var c = go.AddComponent<AgenteCAE>();
         c.rep = r;
